@@ -1,0 +1,3454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Compass — Zscaler Use Case Explorer · Ztelier Edition v1.3</title>
+<meta name="description" content="Zscaler のケーパビリティをユースケース起点で逆引きするための Use Case Explorer。Ztelier Edition v1.3。"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   Ztelier Design Tokens — Compass Use Case Explorer v0.12
+   Base: Ztelier Common Kit v1.1.0 (2026)
+   Themes: paper (default) | indigo (dark)
+   Typography v1.3: Outfit (unified) + Noto Sans JP + JetBrains Mono
+   ============================================================ */
+:root,
+[data-theme="paper"]{
+  --bg:    #F7F9FB;
+  --bg-1:  #FFFFFF;
+  --bg-2:  #F1F4F8;
+  --bg-3:  #E7ECF2;
+
+  --ink-0: #001744;
+  --ink:   #0B1E3F;
+  --ink-2: #3A4B6B;
+  --ink-3: #6B7A95;
+  --ink-4: #A3ADBF;
+
+  --line:   #E1E6EE;
+  --line-2: #C9D1DE;
+  --line-3: #A8B3C5;
+
+  --primary:     #246CF7;
+  --primary-2:   #1853CC;
+  --primary-dim: #246CF718;
+  --primary-tint:#E8EFFD;
+
+  --trust:     #7BA05B;
+  --trust-2:   #5F7D45;
+  --trust-dim: #7BA05B18;
+
+  --danger:  #C04A4A;
+  --warn:    #C88A2A;
+  --info:    #246CF7;
+
+  /* 7-pillar palette */
+  --p-identity: #1853CC;
+  --p-devices:  #7BA05B;
+  --p-networks: #5B4B9E;
+  --p-apps:     #B5832C;
+  --p-data:     #A0517E;
+  --p-vis:      #3D8888;
+  --p-auto:     #4A6FA5;
+
+  /* Compass category palette (mapped to subdued editorial tones) */
+  --c-sa:#1A6FB5; --c-tp:#C04A4A; --c-dp:#C88A2A; --c-cs:#2A5FC7; --c-dx:#3D8888;
+  --c-ai:#7A4FB5; --c-ot:#4A8859; --c-sc:#9E6B2E; --c-ir:#2E7A92; --c-ap:#5B4B9E;
+  --c-cg:#4A5B77; --c-gr:#8B5E3C; --c-nw:#0F4C81;
+
+  /* ZTE zone palette */
+  --z-users:#1853CC;--z-work:#4A8859;--z-iot:#9E6B2E;--z-b2b:#5B4B9E;--z-ai:#7A4FB5;
+
+  --topbar-bg: rgba(247, 249, 251, 0.86);
+  --shadow-soft: 0 1px 2px rgba(0,23,68,.04), 0 8px 28px rgba(0,23,68,.06);
+  --shadow-lift: 0 2px 6px rgba(0,23,68,.06), 0 24px 60px rgba(0,23,68,.10);
+}
+
+[data-theme="indigo"]{
+  --bg:    #050C1C;
+  --bg-1:  #0C1730;
+  --bg-2:  #122044;
+  --bg-3:  #1B2D5C;
+
+  --ink-0: #FFFFFF;
+  --ink:   #EEF3FE;
+  --ink-2: #B5C4E3;
+  --ink-3: #7E93BE;
+  --ink-4: #4F628B;
+
+  --line:   #1D2E54;
+  --line-2: #2A3F6E;
+  --line-3: #415B95;
+
+  --primary:     #5B8EFF;
+  --primary-2:   #3D74F0;
+  --primary-dim: #5B8EFF22;
+  --primary-tint:#10204A;
+
+  --trust:     #9BC47A;
+  --trust-2:   #7BA05B;
+  --trust-dim: #9BC47A22;
+
+  --danger:  #D86A6A;
+  --warn:    #E0A545;
+  --info:    #5B8EFF;
+
+  --p-identity: #6E9BFF;
+  --p-devices:  #9BC47A;
+  --p-networks: #9082D0;
+  --p-apps:     #D4A556;
+  --p-data:     #C876A8;
+  --p-vis:      #65B0B0;
+  --p-auto:     #7A98D0;
+
+  --c-sa:#5B8EFF; --c-tp:#D86A6A; --c-dp:#E0A545; --c-cs:#6E9BFF; --c-dx:#65B0B0;
+  --c-ai:#9082D0; --c-ot:#9BC47A; --c-sc:#D4A556; --c-ir:#65B0B0; --c-ap:#9082D0;
+  --c-cg:#7E93BE; --c-gr:#D4A556; --c-nw:#5B8EFF;
+
+  --z-users:#6E9BFF;--z-work:#9BC47A;--z-iot:#D4A556;--z-b2b:#9082D0;--z-ai:#C876A8;
+
+  --topbar-bg: rgba(5, 12, 28, 0.86);
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.4);
+  --shadow-lift: 0 2px 6px rgba(0,0,0,.35), 0 24px 60px rgba(0,0,0,.55);
+}
+
+:root{
+  --font-sans:    "Outfit", "Noto Sans JP", -apple-system, system-ui, sans-serif;
+  --font-jp:      "Noto Sans JP", "Outfit", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Outfit", "Noto Sans JP", -apple-system, sans-serif;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+[hidden]{ display:none !important; }
+html,body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:14px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  transition: background .3s, color .3s;
+}
+body{ min-height:100vh; }
+:lang(ja){ font-feature-settings:"palt"; }
+
+.mono{ font-family:var(--font-mono); font-feature-settings:"ss01","cv11"; letter-spacing:.02em; }
+.upper{ text-transform:uppercase; letter-spacing:.14em; }
+.jp{ font-family:var(--font-jp); }
+.num{ font-variant-numeric: tabular-nums; letter-spacing:-0.01em; }
+
+/* ==== Top Bar ==== */
+.topbar{
+  border-bottom:1px solid var(--line);
+  display:flex; align-items:center;
+  padding:0 24px; gap:16px; height:64px;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  position:sticky; top:0; z-index:50;
+  transition: background .3s, border-color .3s;
+}
+.brand{ display:flex; align-items:center; gap:12px; flex-shrink:0; text-decoration:none; color:inherit; }
+.brand-mark{ width:32px; height:32px; flex-shrink:0; }
+.brand-text{ display:flex; flex-direction:column; line-height:1.1; min-width:0; }
+.brand-title{
+  font-family:var(--font-display); font-size:18px; color:var(--ink);
+  font-weight:500; letter-spacing:-0.01em; white-space:nowrap;
+}
+.brand-title em{ font-style:normal; color:var(--primary); font-weight:600; }
+.brand-sub{
+  font-size:10px; color:var(--ink-3);
+  letter-spacing:.16em; text-transform:uppercase; font-weight:500;
+  white-space:nowrap; font-family:var(--font-mono);
+}
+
+.nav-chapters{
+  display:flex; gap:4px; flex-shrink:0; overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-chapters::-webkit-scrollbar{ display:none; }
+.nav-chapter{
+  border:1px solid transparent; background: transparent;
+  color: var(--ink-3);
+  height:34px; padding:0 12px; cursor:pointer;
+  font-family:var(--font-sans); font-size:13px; font-weight:500;
+  border-radius:999px; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:all .15s;
+}
+.nav-chapter:hover{ color:var(--ink-2); background:var(--bg-2); }
+.nav-chapter.on{ background: var(--bg-1); border-color: var(--line-2); color: var(--ink); }
+.nav-chapter .n{
+  font-family:var(--font-mono);
+  font-size:11px; color: var(--ink-4); font-weight:500;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.nav-chapter.on .n{ color: var(--primary); }
+
+.spacer{ flex:1; min-width:0; }
+
+.top-meta{ display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.tag{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:11px; letter-spacing:.02em;
+  color:var(--ink-2); font-weight:500;
+  border:1px solid var(--line-2); padding:4px 10px; border-radius:999px;
+  background: var(--bg-1); white-space:nowrap;
+  font-family:var(--font-sans);
+}
+.tag .dot{ width:6px; height:6px; border-radius:50%; background:var(--ink-3); }
+.tag.live .dot{ background:var(--trust); box-shadow: 0 0 0 3px var(--trust-dim); }
+
+.theme-toggle, .icon-btn{
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid var(--line-2); background:var(--bg-1);
+  cursor:pointer; color:var(--ink-2);
+  display:flex; align-items:center; justify-content:center;
+  transition: all .2s;
+  flex-shrink:0;
+}
+.theme-toggle:hover, .icon-btn:hover{ background:var(--bg-2); color:var(--ink); }
+.theme-toggle svg, .icon-btn svg{ width:16px; height:16px; }
+
+/* ==== Sections ==== */
+.section{ padding: 80px 48px; }
+.section.hero{ padding: 96px 48px 64px; }
+.section.tight{ padding: 32px 48px; }
+.container{ max-width: 1280px; margin: 0 auto; }
+
+.section-divider{
+  height:1px; background: var(--line);
+  max-width: 1280px; margin: 0 auto;
+}
+
+.chapter-marker{
+  display:flex; align-items:baseline; gap:16px;
+  margin-bottom: 32px;
+}
+.chapter-num{
+  font-family: var(--font-mono);
+  font-size: 13px; color: var(--primary); font-weight:500;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.chapter-line{ width:40px; height:1px; background:var(--line-2); }
+.chapter-label{
+  font-family: var(--font-sans); font-size:11px;
+  letter-spacing:.20em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:500;
+}
+
+/* ==== Typography ==== */
+.h-display{
+  font-family:var(--font-display); font-weight:500;
+  letter-spacing:-0.025em; color:var(--ink);
+}
+.h-display em{ font-style:normal; color:var(--primary); font-weight:600; }
+.kicker{
+  font-size:13px; color:var(--primary); font-weight:500;
+  letter-spacing:.08em; margin-bottom:24px;
+  font-family:var(--font-sans); font-style:normal;
+  text-transform:uppercase;
+}
+.lede-jp{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:clamp(15px, 1.45vw, 18px);
+  line-height:1.8; color:var(--ink-2);
+  max-width:48ch; margin:0 0 48px;
+  letter-spacing:.01em;
+}
+
+.metric-lg{
+  font-family:var(--font-display); font-weight:300;
+  font-size:clamp(36px, 4.4vw, 56px); line-height:1;
+  letter-spacing:-0.03em; color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ==== Hero Stats ==== */
+.stats-row{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:32px; padding-top:32px; border-top:1px solid var(--line);
+  max-width: 1080px;
+}
+.stat-label{
+  font-size:11px; color:var(--ink-3);
+  letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:10px; font-weight:500;
+  font-family:var(--font-mono);
+}
+.stat-value{ display:flex; align-items:baseline; gap:6px; }
+.stat-unit{ font-size:14px; color:var(--ink-3); font-family:var(--font-sans); }
+.stat-caption{ font-size:11px; color:var(--ink-3); margin-top:8px; line-height:1.5; }
+
+/* ==== Buttons ==== */
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  height:36px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--line-2);
+  background: var(--bg-1); color:var(--ink); cursor:pointer;
+  font-family:var(--font-sans); font-size:13px; font-weight:500;
+  letter-spacing:-0.005em;
+  transition: all .2s cubic-bezier(.2,.6,.2,1);
+}
+.btn:hover{ background:var(--bg-2); border-color: var(--line-3); transform: translateY(-1px); }
+.btn.primary{ background: var(--ink-0); color: var(--bg); border-color: var(--ink-0); }
+.btn.primary:hover{ background: var(--ink); }
+.btn.accent{ background: var(--primary); color:#fff; border-color:var(--primary); }
+.btn.accent:hover{ background: var(--primary-2); border-color:var(--primary-2); }
+.btn.ghost{ background: transparent; }
+.btn.danger{ color:var(--ink-3); }
+.btn.danger:hover{ color:var(--danger); border-color: var(--danger); background:transparent; }
+.btn.sm{ height:30px; padding:0 12px; font-size:12px; }
+
+/* ==== Card ==== */
+.card{
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition: border-color .2s, box-shadow .2s, background .3s;
+}
+.card.elevated{ box-shadow: var(--shadow-soft); }
+
+/* ==== Search ==== */
+.search-box{
+  position:relative; flex:1 1 320px; max-width:520px;
+}
+.search-box svg{
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  width:16px; height:16px; color:var(--ink-3); pointer-events:none;
+}
+.search-box input{
+  width:100%; height:40px; padding:0 16px 0 40px;
+  border:1px solid var(--line-2); border-radius:10px;
+  background:var(--bg-1); color:var(--ink);
+  font-family:var(--font-sans); font-size:13px; font-weight:400;
+  transition: all .2s;
+}
+.search-box input:focus{
+  outline:none; border-color:var(--primary);
+  box-shadow:0 0 0 4px var(--primary-dim);
+}
+.search-box input::placeholder{ color:var(--ink-3); }
+
+/* ==== Pillar/Category Chips ==== */
+.chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:500;
+  padding:6px 14px; border-radius:999px;
+  background: var(--bg-1); border:1px solid var(--line);
+  color: var(--ink-2);
+  cursor:pointer; transition: all .15s;
+  font-family:var(--font-sans); letter-spacing:-0.005em;
+}
+.chip:hover{ border-color: var(--line-2); color:var(--ink); }
+.chip.active{
+  background: var(--ink-0); color: var(--bg); border-color: var(--ink-0);
+}
+.chip.active .chip-dot{ background: var(--cat-color, var(--primary)); }
+.chip-dot{
+  width:8px; height:8px; border-radius:50%;
+  background: var(--cat-color, var(--ink-3));
+  flex-shrink:0;
+}
+.chip .count{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--ink-4); letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.chip.active .count{ color: var(--bg-3); }
+
+/* ==== Toolbar (filters row) ==== */
+.toolbar{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.toolbar-label{
+  font-family:var(--font-mono); font-size:10px;
+  color:var(--ink-3); text-transform:uppercase; letter-spacing:.14em;
+  margin-right:4px;
+}
+
+/* ==== UC Card ==== */
+.uc-grid{
+  display:flex; flex-direction:column; gap:0;
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  transition: border-color .2s, background .3s;
+}
+.uc-card{
+  background: transparent; border:none; border-radius:0;
+  padding:24px 28px;
+  cursor:pointer; transition: background .18s ease;
+  display:grid;
+  grid-template-columns: 36px 160px minmax(0, 1fr) minmax(220px, 320px);
+  column-gap: 24px; row-gap: 12px;
+  align-items:start; text-align:left; width:100%;
+  font-family:inherit; color:inherit;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.uc-card:last-child{ border-bottom:none; }
+.uc-card:hover{ background: var(--bg-2); }
+.uc-card:focus-visible{ outline:2px solid var(--primary); outline-offset:-2px; }
+.uc-card.is-selected{
+  background: linear-gradient(90deg, var(--primary-tint) 0%, transparent 60%);
+}
+.uc-card.is-selected:hover{ background: linear-gradient(90deg, var(--primary-tint) 0%, var(--bg-2) 80%); }
+
+.uc-card-cat{
+  grid-column:2; grid-row:1/span 3;
+  display:flex; flex-direction:column;
+  align-items:flex-start; gap:6px;
+  padding-top:4px;
+}
+.uc-card-cat-name{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color: var(--cat-color, var(--ink-3));
+  text-transform:uppercase; letter-spacing:.14em;
+  display:flex; align-items:center; gap:6px;
+}
+.uc-card-cat-name::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background: var(--cat-color, var(--ink-3));
+}
+.uc-card-num{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--ink-4); letter-spacing:.06em;
+  padding-left:14px;
+}
+
+.uc-card-title{
+  grid-column:3; grid-row:1;
+  font-family:var(--font-display); font-size:18px;
+  font-weight:500; color:var(--ink);
+  line-height:1.35; letter-spacing:-0.018em;
+  padding-top:2px;
+  transition: color .15s;
+}
+.uc-card:hover .uc-card-title{ color:var(--primary); }
+
+.uc-card-voice{
+  grid-column:3; grid-row:2;
+  font-family:var(--font-jp); font-weight:300;
+  font-size:13px; color:var(--ink-2);
+  line-height:1.7; padding-right:16px;
+}
+
+.uc-card-tags{
+  grid-column:4; grid-row:1;
+  display:flex; flex-wrap:wrap; gap:5px;
+  align-content:flex-start; justify-content:flex-end;
+  padding-top:4px;
+}
+.cap-tag{
+  padding:3px 8px;
+  background: var(--bg-2); color: var(--ink-2);
+  border:1px solid var(--line);
+  border-radius:4px;
+  font-size:10.5px; font-weight:500;
+  font-family:var(--font-mono); letter-spacing:0;
+}
+
+.uc-card-foot{
+  grid-column:4; grid-row:2;
+  display:flex; justify-content:flex-end; align-items:center;
+  gap:12px;
+  font-family:var(--font-mono); font-size:10px;
+  color:var(--ink-3); letter-spacing:.06em;
+}
+
+.zt-pillars{ display:inline-flex; gap:3px; }
+.zt-pillar{
+  width:22px; height:18px; border-radius:3px;
+  display:grid; place-items:center;
+  background:var(--bg-2); color:var(--ink-4);
+  font-size:9px; font-weight:600;
+  border:1px solid var(--line);
+  font-family:var(--font-mono); letter-spacing:0;
+  transition:all .15s;
+}
+.zt-pillar.on{
+  background: var(--cat-color, var(--primary));
+  color:#fff; border-color: var(--cat-color, var(--primary));
+}
+
+/* Selection toggle */
+.sel-toggle{
+  grid-column:1; grid-row:1/span 3;
+  justify-self:start; align-self:start;
+  width:30px; height:30px; padding:0;
+  border-radius:50%;
+  border:1px solid var(--line-2); background:var(--bg-1);
+  color:var(--ink-3); cursor:pointer;
+  display:grid; place-items:center;
+  font-family:var(--font-sans); font-size:16px; font-weight:400;
+  transition: all .18s cubic-bezier(.4,0,.2,1);
+  margin-top:4px;
+  line-height:1;
+}
+.sel-toggle:hover{
+  border-color: var(--primary); color:var(--primary);
+  background:var(--bg-1);
+}
+.sel-toggle.on{
+  background: var(--primary); border-color: var(--primary); color:#fff;
+}
+.sel-toggle:focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+
+/* ==== Matrix view ==== */
+.matrix-wrap{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--bg-1);
+  overflow:auto;
+  max-height:75vh;
+}
+.matrix-table{
+  width:100%; border-collapse:separate; border-spacing:0;
+  font-size:13px;
+}
+.matrix-table th, .matrix-table td{
+  padding:12px 14px; text-align:left;
+  border-bottom:1px solid var(--line);
+}
+.matrix-table thead th{
+  background: var(--bg-2);
+  font-family:var(--font-mono); font-weight:500;
+  font-size:10px; color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.14em;
+  position:sticky; top:0; z-index:2;
+  white-space:nowrap;
+  border-bottom:1px solid var(--line-2);
+  text-align:center;
+}
+.matrix-table thead th:first-child{ text-align:left; }
+.matrix-table tbody th{
+  background:var(--bg-1); font-weight:500;
+  color:var(--ink); text-align:left;
+  position:sticky; left:0; z-index:1;
+  border-right:1px solid var(--line);
+  min-width:280px; max-width:380px;
+  font-family:var(--font-display); font-size:13.5px;
+  letter-spacing:-0.005em;
+}
+.matrix-table tbody td{ text-align:center; }
+.matrix-table tbody tr{ cursor:pointer; transition: background .15s; }
+.matrix-table tbody tr:hover th,
+.matrix-table tbody tr:hover td{ background: var(--bg-2); }
+.matrix-cat-tag{
+  display:inline-block;
+  font-family:var(--font-mono); font-size:9px; font-weight:600;
+  padding:2px 6px; border-radius:3px;
+  color:#fff; margin-right:10px;
+  letter-spacing:.06em; vertical-align:middle;
+}
+.matrix-mark{
+  display:inline-block; width:10px; height:10px;
+  border-radius:50%; background:var(--primary);
+}
+.matrix-cap-num{
+  font-family:var(--font-mono); font-weight:500; color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ==== Empty state ==== */
+.empty{
+  text-align:center; padding:96px 48px;
+  background:var(--bg-1);
+  border:1px dashed var(--line-2);
+  border-radius:14px;
+  color:var(--ink-3);
+}
+.empty h3{
+  font-family:var(--font-display); font-size:18px;
+  color:var(--ink); margin-bottom:8px;
+  font-weight:500; letter-spacing:-0.015em;
+}
+.empty p{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:13px; color:var(--ink-3); line-height:1.7;
+  max-width:48ch; margin:0 auto;
+}
+
+/* ==== ZTE Coverage Map (Editorial) ==== */
+.coverage-view{ padding:0; }
+.zte-map{
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:32px;
+  position:relative; overflow:hidden;
+}
+.zte-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:32px; flex-wrap:wrap; gap:16px;
+  padding-bottom:20px; border-bottom:1px solid var(--line);
+}
+.zte-head-left{ display:flex; flex-direction:column; gap:8px; }
+.zte-eyebrow{
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--primary); letter-spacing:.14em;
+  font-weight:500; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px;
+}
+.zte-eyebrow .label{
+  font-family:var(--font-display); color:var(--ink-3);
+  text-transform:none; letter-spacing:-0.01em;
+  font-size:12px; font-weight:400;
+}
+.zte-title{
+  font-family:var(--font-display); font-size:28px;
+  font-weight:500; color:var(--ink);
+  letter-spacing:-0.025em; line-height:1.15;
+}
+.zte-stats{
+  font-family:var(--font-mono); font-size:14px;
+  color:var(--ink-2); font-variant-numeric:tabular-nums;
+  letter-spacing:.04em; text-align:right;
+  display:flex; flex-direction:column; gap:4px;
+}
+.zte-stats strong{
+  color:var(--ink); font-weight:500;
+  font-family:var(--font-display); font-size:32px;
+  letter-spacing:-0.025em;
+}
+.zte-stats .pct{
+  color:var(--primary); font-weight:500;
+  font-family:var(--font-display); font-size:32px;
+  letter-spacing:-0.025em;
+}
+.zte-stats .pct-small{
+  font-family:var(--font-mono); font-size:11px; color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.14em;
+  margin-top:4px;
+}
+
+/* Editorial lane layout — horizontal rows with vertical accent bar */
+.zte-zones{
+  display:flex; flex-direction:column; gap:0;
+  margin-bottom:32px;
+  border-top:1px solid var(--line);
+}
+.zte-zone{
+  position:relative;
+  display:grid;
+  grid-template-columns: 56px minmax(0,1fr) auto;
+  gap:24px;
+  padding:22px 16px 22px 20px;
+  border-bottom:1px solid var(--line);
+  align-items:center;
+  transition: background .15s;
+}
+.zte-zone::before{
+  content:""; position:absolute;
+  left:0; top:18px; bottom:18px;
+  width:3px;
+  background: var(--zone-color);
+  border-radius:2px;
+  transition: opacity .2s, background .2s;
+}
+.zte-zone:hover{ background: var(--bg-2); }
+.zte-zone:has(.zte-slot.on){
+  background: color-mix(in srgb, var(--zone-color) 3%, transparent);
+}
+.zte-zone:has(.zte-slot.on):hover{
+  background: color-mix(in srgb, var(--zone-color) 6%, var(--bg-2));
+}
+.zte-zone.warn::before{ background: var(--ink-4); opacity:.4; }
+.zte-zone.warn{ opacity: .65; }
+
+/* Left column: code stamp */
+.zte-zone-head{
+  display:flex; align-items:center; justify-content:flex-start;
+  align-self: start; padding-top:2px;
+}
+.zte-zone-meta{ display:none; }
+.zte-zone-code{
+  font-family:var(--font-mono); font-size:11px; font-weight:600;
+  letter-spacing:.18em; color: var(--zone-color);
+  text-transform:uppercase;
+}
+
+/* Middle column: name + jp + slots */
+.zte-zone-content{
+  display:flex; flex-direction:column; gap:10px;
+  min-width:0;
+}
+.zte-zone-title{
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+}
+.zte-zone-name{
+  font-family:var(--font-display); font-weight:500;
+  color:var(--ink); font-size:18px;
+  letter-spacing:-0.018em;
+  line-height:1.25;
+}
+.zte-zone.warn .zte-zone-name{ color:var(--ink-3); }
+.zte-zone-jp{
+  font-family:var(--font-jp); font-size:12px; font-weight:300;
+  color:var(--ink-3);
+  letter-spacing:.02em;
+}
+.zte-slots{
+  display:flex; flex-direction:row; flex-wrap:wrap; gap:6px;
+}
+.zte-slot{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 12px;
+  border-radius:999px;
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  font-family:var(--font-sans); font-size:12px; font-weight:500;
+  color:var(--ink-3);
+  letter-spacing:-0.005em;
+  transition: all .18s cubic-bezier(.2,.6,.2,1);
+  min-height:0;
+  line-height:1.3;
+}
+.zte-slot::before{
+  content:""; width:5px; height:5px; border-radius:50%;
+  background: var(--ink-4);
+  flex-shrink:0;
+  transition: background .15s;
+}
+.zte-slot.on{
+  background: var(--zone-color);
+  color:#fff;
+  border-color: var(--zone-color);
+  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--zone-color) 40%, transparent);
+}
+.zte-slot.on::before{
+  background:#fff;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.3);
+}
+.zte-slot-name{ line-height:1.3; }
+.zte-slot-count{
+  display:none;
+  min-width:16px; padding:0 4px;
+  border-radius:3px;
+  background: rgba(255,255,255,0.22); color:#fff;
+  font-family:var(--font-mono); font-size:9.5px; font-weight:600;
+  align-items:center; justify-content:center; height:16px;
+  font-variant-numeric:tabular-nums;
+  margin-left:2px;
+}
+.zte-slot.on .zte-slot-count{ display:inline-flex; }
+
+/* Right column: coverage metric */
+.zte-zone-coverage{
+  display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+  min-width:84px;
+}
+.zte-zone-pct{
+  font-family:var(--font-display); font-size:30px; font-weight:500;
+  color: var(--zone-color);
+  letter-spacing:-0.03em; line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.zte-zone.warn .zte-zone-pct{ color: var(--ink-4); }
+.zte-zone-frac{
+  font-family:var(--font-mono); font-size:9.5px; font-weight:500;
+  color:var(--ink-3);
+  letter-spacing:.14em; text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+
+.zte-cross-section{ padding-top:8px; }
+.zte-cross-eyebrow{
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--primary); letter-spacing:.14em;
+  font-weight:500; text-transform:uppercase;
+  margin-bottom:16px;
+  display:flex; align-items:center; gap:12px;
+}
+.zte-cross-eyebrow .label{
+  font-family:var(--font-display); color:var(--ink);
+  text-transform:none; letter-spacing:-0.015em;
+  font-size:16px; font-weight:500;
+}
+.zte-cross-grid{
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.zte-cross-item{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 14px;
+  border-radius:999px;
+  background: var(--bg-1); border:1px solid var(--line);
+  font-family:var(--font-sans); font-size:12px; font-weight:500;
+  color: var(--ink-3); transition: all .15s;
+  letter-spacing:-0.005em;
+}
+.zte-cross-item.on{
+  background: var(--cross-color); color:#fff;
+  border-color: var(--cross-color);
+}
+.zte-cross-name{ line-height:1.3; }
+.zte-cross-count{
+  display:none;
+  min-width:18px; padding:0 5px;
+  border-radius:4px;
+  background: rgba(255,255,255,.25); color:#fff;
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  align-items:center; justify-content:center; height:18px;
+  font-variant-numeric:tabular-nums;
+}
+.zte-cross-item.on .zte-cross-count{ display:inline-flex; }
+
+.zte-legend{
+  display:flex; flex-wrap:wrap; gap:24px;
+  align-items:center; margin-top:32px;
+  padding:14px 16px;
+  background: var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-family:var(--font-mono); font-size:11px;
+  color:var(--ink-3); letter-spacing:.04em;
+}
+.zte-legend-item{ display:inline-flex; align-items:center; gap:8px; }
+.zte-legend-swatch{
+  width:14px; height:14px; border-radius:3px;
+  border:1px solid var(--line);
+}
+.zte-legend-swatch.dim{ background: var(--bg-1); }
+.zte-legend-swatch.on{ background: var(--primary); border-color: var(--primary); }
+.zte-legend-swatch.warn{
+  background: var(--bg-2); border-color: var(--ink-4);
+  border-top:3px solid var(--ink-4);
+}
+
+/* ==== ZTA Architecture Map (Editorial) ==== */
+.zta-view{ padding:0; }
+.zta-map{
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:32px;
+  position:relative; overflow:hidden;
+}
+.zta-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom:32px; flex-wrap:wrap; gap:16px;
+  padding-bottom:20px; border-bottom:1px solid var(--line);
+}
+.zta-plane{
+  position:relative;
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:28px 24px 20px;
+  margin-bottom:16px;
+}
+.zta-control{
+  background: var(--bg-2);
+  border-color: var(--line-2);
+}
+.zta-data{
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 4%, var(--bg-1)), var(--bg-1));
+  border-color: color-mix(in srgb, var(--primary) 20%, var(--line));
+}
+.zta-plane-label{
+  position:absolute; top:-12px; left:24px;
+  background: var(--bg);
+  padding:4px 12px;
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  letter-spacing:.18em; color:var(--primary);
+  border:1px solid var(--primary);
+  border-radius:6px;
+  display:inline-flex; gap:8px; align-items:center;
+  line-height:1.3;
+}
+.zta-control .zta-plane-label{
+  color:var(--ink-2); border-color:var(--line-2);
+  background:var(--bg-1);
+}
+.zta-plane-jp{
+  font-family:var(--font-jp); font-size:9px; font-weight:400;
+  color:var(--ink-3); letter-spacing:.04em; text-transform:none;
+}
+
+.zta-control-inner{
+  display:grid; grid-template-columns:auto 1fr; gap:40px;
+  align-items:center;
+}
+.zta-pdp-pip{
+  display:flex; align-items:stretch; gap:8px;
+}
+.zta-pdppip-box{
+  background: var(--bg-1);
+  border:1px solid var(--line-2);
+  border-radius:10px;
+  padding:14px 20px;
+  min-width:124px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  color: var(--ink);
+  position:relative;
+}
+.zta-pdppip-icon{
+  width:20px; height:20px;
+  color:var(--primary);
+  display:inline-flex; align-items:center; justify-content:center;
+  margin-bottom:6px;
+}
+.zta-pdppip-icon svg{ width:100%; height:100%; }
+.zta-pdppip-label{
+  font-family:var(--font-display); font-size:24px; font-weight:600;
+  letter-spacing:-0.03em; line-height:1; color:var(--primary);
+}
+.zta-pdppip-jp{
+  font-family:var(--font-jp); font-size:10px; font-weight:400;
+  margin-top:4px; letter-spacing:.04em; color:var(--ink-3);
+  text-align:center;
+}
+.zta-pdppip-arrow{
+  display:flex; align-items:center;
+  color:var(--ink-3); font-size:18px; font-weight:400;
+}
+
+.zta-control-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;
+}
+
+.zta-flow-arrow{
+  text-align:center; font-family:var(--font-mono);
+  font-size:18px; color:var(--primary);
+  margin:8px 0; font-weight:400;
+}
+
+.zta-plane-note{
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:18px; padding:10px 14px;
+  background: color-mix(in srgb, var(--primary) 5%, transparent);
+  border:1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
+  border-radius:8px;
+  position:relative;
+}
+.zta-plane-note::before{
+  content:""; position:absolute;
+  left:0; top:8px; bottom:8px; width:2px;
+  background: var(--primary); border-radius:2px;
+}
+.zta-note-tag{
+  font-family:var(--font-mono); font-size:10px; font-weight:600;
+  color:var(--primary); letter-spacing:.18em;
+  padding:3px 8px;
+  border:1px solid color-mix(in srgb, var(--primary) 35%, var(--line));
+  border-radius:4px;
+  background: var(--bg-1);
+  flex-shrink:0;
+}
+.zta-note-jp{
+  font-family:var(--font-jp); font-size:11.5px; font-weight:400;
+  color:var(--ink-2); letter-spacing:.02em; line-height:1.5;
+}
+
+.zta-data-inner{
+  display:grid; grid-template-columns:1.3fr 28px minmax(180px, 1fr) 28px 1fr;
+  gap:14px; align-items:stretch;
+}
+.zta-col{ display:flex; flex-direction:column; gap:12px; }
+.zta-col-label{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--ink-3); letter-spacing:.14em;
+  display:flex; align-items:baseline; gap:8px;
+  padding-bottom:8px; border-bottom:1px dashed var(--line);
+  text-transform:uppercase;
+}
+.zta-col-sub{
+  font-family:var(--font-jp); font-size:9px; font-weight:400;
+  color:var(--ink-4); letter-spacing:.02em; text-transform:none;
+}
+.zta-col-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;
+}
+.zta-col-resource .zta-col-grid{ grid-template-columns:repeat(2, 1fr); }
+
+/* PEP Pillar — prominent gateway box matching PDP/PIP visual weight */
+.zta-pep-pillar{
+  position:relative;
+  background: var(--bg-1);
+  border:1.5px solid color-mix(in srgb, var(--primary) 35%, var(--line));
+  border-radius:12px;
+  display:flex; flex-direction:column;
+  box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--primary) 30%, transparent),
+              0 1px 0 color-mix(in srgb, var(--primary) 12%, transparent) inset;
+  overflow:hidden;
+}
+.zta-pep-pillar::before{
+  content:""; position:absolute;
+  top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 60%, var(--trust)) 100%);
+}
+.zta-pep-head{
+  padding:18px 16px 14px;
+  border-bottom:1px solid color-mix(in srgb, var(--primary) 18%, var(--line));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 7%, var(--bg-1)) 0%, var(--bg-1) 100%);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.zta-pep-icon-wrap{
+  width:28px; height:28px;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--primary);
+  margin-bottom:2px;
+}
+.zta-pep-icon-wrap svg{ width:100%; height:100%; }
+.zta-pep-label{
+  font-family:var(--font-display); font-size:26px; font-weight:600;
+  letter-spacing:-0.03em; line-height:1; color:var(--primary);
+}
+.zta-pep-jp{
+  font-family:var(--font-jp); font-size:10px; font-weight:400;
+  color:var(--ink-3); letter-spacing:.04em;
+}
+.zta-pep-modes{
+  display:flex; flex-direction:column; gap:6px;
+  padding:12px;
+  flex:1;
+}
+.zta-pep-mode{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 12px;
+  border-radius:8px;
+  background: var(--bg-1);
+  border:1px solid color-mix(in srgb, var(--primary) 16%, var(--line));
+  font-family:var(--font-sans);
+  font-size:12px; font-weight:500; color:var(--ink-2);
+  letter-spacing:-0.005em;
+  transition: all 0.2s cubic-bezier(.4,0,.2,1);
+  min-height:38px;
+  position:relative;
+}
+.zta-pep-mode.on{
+  background: var(--primary);
+  border-color: var(--primary);
+  color:#fff;
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 50%, transparent);
+}
+.zta-pep-mode-icon{
+  width:16px; height:16px;
+  flex-shrink:0;
+  color:var(--primary);
+  display:inline-flex; align-items:center; justify-content:center;
+  transition: color 0.2s;
+}
+.zta-pep-mode.on .zta-pep-mode-icon{ color:#fff; }
+.zta-pep-mode-icon svg{ width:100%; height:100%; }
+.zta-pep-mode-name{ flex:1; line-height:1.3; }
+.zta-pep-mode-status{
+  width:8px; height:8px; border-radius:50%;
+  background: var(--ink-4);
+  flex-shrink:0; transition: all 0.15s;
+}
+.zta-pep-mode.on .zta-pep-mode-status{
+  background:#fff;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+}
+.zta-pep-foot{
+  padding:10px 14px;
+  border-top:1px dashed color-mix(in srgb, var(--primary) 18%, var(--line));
+  background: color-mix(in srgb, var(--primary) 4%, var(--bg-1));
+  font-family:var(--font-mono); font-size:9px; font-weight:500;
+  color:var(--ink-3); letter-spacing:.12em; text-transform:uppercase;
+  text-align:center;
+}
+
+.zta-arrow{
+  display:flex; align-items:center; justify-content:center;
+  color:var(--primary); font-family:var(--font-mono);
+  font-size:20px; font-weight:400;
+  position:relative;
+}
+.zta-arrow::before{
+  content:""; position:absolute; left:0; right:0; top:50%;
+  height:1px;
+  background: linear-gradient(90deg, var(--line) 0%, color-mix(in srgb, var(--primary) 35%, var(--line)) 50%, var(--line) 100%);
+  z-index:0;
+}
+.zta-arrow span{
+  position:relative; z-index:1;
+  background: var(--bg-1);
+  padding:4px 6px;
+  border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid color-mix(in srgb, var(--primary) 20%, var(--line));
+}
+
+.zta-cell{
+  display:flex; align-items:center; gap:8px;
+  padding:9px 11px;
+  border-radius:7px;
+  background: var(--bg-1); border:1px solid var(--line);
+  font-family:var(--font-sans); font-size:11.5px; font-weight:500;
+  color:var(--ink-3);
+  transition: all .2s cubic-bezier(.4,0,.2,1);
+  min-height:36px; line-height:1.3;
+  letter-spacing:-0.005em;
+}
+.zta-cell-icon{
+  width:14px; height:14px; flex-shrink:0;
+  color: var(--ink-4);
+  display:inline-flex; align-items:center; justify-content:center;
+  transition: color .2s;
+}
+.zta-cell-icon svg{ width:100%; height:100%; }
+.zta-cell-label{ flex:1; }
+.zta-cell.on{
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg-1));
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+  color: var(--ink);
+}
+.zta-cell.on .zta-cell-icon{ color: var(--primary); }
+.zta-control .zta-cell.on{
+  background: color-mix(in srgb, var(--primary) 12%, var(--bg-1));
+  box-shadow: 0 2px 8px -3px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* ==== FAB Bar (Floating selection summary) ==== */
+.fab-bar{
+  position:fixed; bottom:20px; left:50%;
+  transform:translate(-50%, calc(100% + 20px));
+  max-width:calc(100% - 40px);
+  background: var(--ink-0); color: var(--bg);
+  border:1px solid color-mix(in srgb, var(--ink-0) 80%, var(--bg));
+  border-radius:999px;
+  padding:10px 14px 10px 24px;
+  z-index:90;
+  display:flex; align-items:center; gap:24px;
+  transition: transform .4s cubic-bezier(.2,.6,.2,1);
+  box-shadow: 0 12px 48px rgba(0,23,68,.25), 0 4px 12px rgba(0,0,0,.15);
+}
+.fab-bar.open{ transform:translate(-50%, 0); }
+.fab-info{
+  display:flex; align-items:center; gap:24px;
+}
+.fab-stat{
+  display:flex; flex-direction:column; line-height:1.1;
+  gap:2px;
+}
+.fab-stat-num{
+  font-family:var(--font-display); font-size:18px;
+  font-weight:500; color:var(--bg);
+  font-variant-numeric:tabular-nums; letter-spacing:-0.025em;
+}
+.fab-stat-label{
+  font-family:var(--font-mono); font-size:9px;
+  color: color-mix(in srgb, var(--bg) 70%, var(--ink-0));
+  text-transform:uppercase; letter-spacing:.14em;
+  font-weight:500;
+}
+.fab-cov-bar{
+  flex:1; height:4px;
+  background: rgba(255,255,255,.1);
+  border-radius:999px; overflow:hidden;
+  max-width:160px; min-width:80px;
+}
+.fab-cov-fill{
+  height:100%;
+  background: linear-gradient(90deg, var(--primary), var(--trust));
+  transition: width .4s cubic-bezier(.2,.6,.2,1);
+}
+.fab-actions{ display:flex; gap:8px; }
+.fab-bar .btn{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.15);
+  color: var(--bg);
+  height:32px; padding:0 14px;
+  font-size:12px;
+}
+.fab-bar .btn:hover{
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.3);
+  transform:none;
+}
+.fab-bar .btn.danger{
+  color: color-mix(in srgb, var(--bg) 70%, var(--ink-0));
+}
+.fab-bar .btn.danger:hover{
+  color: #fca5a5;
+  border-color: rgba(239,68,68,.4);
+}
+.fab-bar .btn.accent{
+  background: var(--primary);
+  border-color: var(--primary);
+  color:#fff;
+}
+.fab-bar .btn.accent:hover{
+  background: var(--primary-2);
+  border-color: var(--primary-2);
+}
+
+/* ==== Drawer ==== */
+.drawer-backdrop{
+  position:fixed; inset:0;
+  background: rgba(0,23,68,.4);
+  backdrop-filter: blur(2px);
+  opacity:0; pointer-events:none;
+  transition: opacity .25s;
+  z-index:100;
+}
+.drawer-backdrop.open{ opacity:1; pointer-events:auto; }
+.drawer{
+  position:fixed; top:0; right:0;
+  height:100vh; width:min(720px, 100vw);
+  background: var(--bg);
+  box-shadow: var(--shadow-lift);
+  transform: translateX(100%);
+  transition: transform .25s;
+  z-index:101;
+  display:flex; flex-direction:column; overflow:hidden;
+  border-left:1px solid var(--line);
+}
+.drawer.open{ transform: translateX(0); }
+.drawer-head{
+  padding:32px 32px 24px;
+  border-bottom:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:16px;
+  background: var(--bg-1);
+}
+.drawer-cat-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color: var(--cat-color, var(--primary));
+  text-transform:uppercase; letter-spacing:.18em;
+  margin-bottom:14px;
+}
+.drawer-cat-tag::before{
+  content:""; width:8px; height:8px; border-radius:50%;
+  background: var(--cat-color, var(--primary));
+}
+.drawer-title{
+  font-family:var(--font-display); font-size:28px;
+  font-weight:500; color:var(--ink);
+  line-height:1.2; letter-spacing:-0.025em;
+  max-width:34ch;
+}
+.drawer-close{
+  background: var(--bg); border:1px solid var(--line-2);
+  border-radius:50%; width:36px; height:36px;
+  cursor:pointer; color:var(--ink-2);
+  display:grid; place-items:center; flex-shrink:0;
+  transition: all .15s;
+}
+.drawer-close:hover{ background:var(--bg-2); color:var(--ink); }
+
+.drawer-body{
+  flex:1; overflow-y:auto;
+  padding:32px;
+  background: var(--bg);
+}
+.d-section{ margin-bottom:40px; }
+.d-section:last-child{ margin-bottom:0; }
+.d-section-head{
+  display:flex; align-items:baseline; gap:12px;
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.d-section-num{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--primary); letter-spacing:.14em;
+}
+.d-section-title{
+  font-family:var(--font-mono); font-size:11px; font-weight:500;
+  color:var(--ink-2); text-transform:uppercase; letter-spacing:.14em;
+}
+.d-section-jp{
+  font-family:var(--font-jp); font-size:11px; color:var(--ink-3);
+  font-weight:300;
+}
+
+.voice-quote{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:15px; line-height:1.8;
+  color:var(--ink); padding:18px 20px;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  border-left:3px solid var(--cat-color, var(--primary));
+  border-radius:0 10px 10px 0;
+  letter-spacing:.01em;
+}
+.voice-quote::before{
+  content:"\201C"; font-size:1.4em;
+  color: var(--cat-color, var(--primary));
+  font-weight:400; line-height:0;
+  margin-right:4px; vertical-align:-0.18em;
+}
+
+.cap-list{ display:flex; flex-direction:column; gap:8px; }
+.cap-item{
+  padding:12px 16px;
+  background: var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-family:var(--font-sans); font-weight:500;
+  color:var(--ink); font-size:13px;
+  letter-spacing:-0.005em;
+  display:flex; align-items:center; gap:10px;
+}
+.cap-item::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background: var(--cat-color, var(--primary));
+  flex-shrink:0;
+}
+
+.zt-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
+  gap:8px;
+}
+.zt-cell{
+  padding:14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background: var(--bg-1);
+  text-align:center;
+  transition: all .15s;
+}
+.zt-cell.on{
+  border-color: var(--cat-color, var(--primary));
+  background: color-mix(in srgb, var(--cat-color, var(--primary)) 8%, var(--bg-1));
+}
+.zt-cell-label{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--ink-3); text-transform:uppercase; letter-spacing:.1em;
+  margin-bottom:4px;
+}
+.zt-cell.on .zt-cell-label{ color: var(--cat-color, var(--primary)); }
+.zt-cell-name{
+  font-family:var(--font-display); font-size:13px;
+  font-weight:500; color:var(--ink-3);
+  letter-spacing:-0.005em;
+}
+.zt-cell.on .zt-cell-name{ color:var(--ink); }
+
+.eco-list{ display:flex; flex-direction:column; gap:8px; }
+.eco-item{
+  padding:14px 16px;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.eco-name{
+  font-family:var(--font-display); font-weight:500;
+  color:var(--ink); font-size:13.5px;
+  margin-bottom:4px; letter-spacing:-0.005em;
+}
+.eco-role{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:11.5px; color:var(--ink-3);
+  margin-bottom:8px; line-height:1.5;
+}
+.eco-integration{
+  font-family:var(--font-jp); font-weight:400;
+  font-size:11.5px; color:var(--ink-2);
+  line-height:1.6;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.eco-integration::before{
+  content:"→"; color:var(--primary); margin-right:6px;
+  font-family:var(--font-mono);
+}
+
+.drawer-foot{
+  padding:18px 32px;
+  border-top:1px solid var(--line);
+  background:var(--bg-1);
+  font-family:var(--font-jp); font-weight:300;
+  font-size:11.5px; color:var(--ink-3); line-height:1.7;
+}
+
+/* ==== Footer ==== */
+.footer{
+  border-top:1px solid var(--line);
+  padding: 64px 48px 48px;
+  margin-top:80px;
+  background: var(--bg-1);
+}
+.footer-inner{
+  max-width:1280px; margin:0 auto;
+}
+.footer-grid{
+  padding-bottom:48px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:32px;
+}
+.footer-about h4{
+  font-family:var(--font-display); font-size:16px;
+  font-weight:500; color:var(--ink);
+  margin-bottom:14px; letter-spacing:-0.015em;
+}
+.footer-about h4 em{ font-style:normal; color:var(--primary); font-weight:600; }
+.footer-about p{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:13px; color:var(--ink-2);
+  line-height:1.8; max-width:60ch;
+}
+.footer-col h5{
+  font-family:var(--font-mono); font-size:10px; font-weight:500;
+  color:var(--ink-3); text-transform:uppercase; letter-spacing:.18em;
+  margin-bottom:14px;
+}
+.footer-col ul{
+  list-style:none;
+  font-family:var(--font-sans); font-size:13px;
+  font-weight:400; line-height:2.1;
+  color:var(--ink-2);
+}
+.footer-disclaimer{
+  font-family:var(--font-jp); font-weight:300;
+  font-size:11.5px; color:var(--ink-3);
+  line-height:1.8; margin-top:24px;
+  padding:16px 20px;
+  background:var(--bg-2);
+  border-radius:10px;
+  border-left:3px solid var(--primary);
+}
+.footer-disclaimer strong{
+  font-family:var(--font-sans); color:var(--ink-2);
+  font-weight:600; letter-spacing:.02em;
+}
+.footer-meta{
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+  font-family:var(--font-mono); font-size:10px;
+  color:var(--ink-3); letter-spacing:.14em; text-transform:uppercase;
+  font-weight:500;
+}
+.ztelier-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--ink-2);
+}
+.ztelier-tag::before{
+  content:"//"; color:var(--primary); font-weight:600;
+}
+
+/* ==== Reveal animations ==== */
+.reveal{
+  opacity:0; transform: translateY(16px);
+  transition: opacity .7s cubic-bezier(.2,.6,.2,1),
+              transform .7s cubic-bezier(.2,.6,.2,1);
+}
+.reveal.in{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:.08s; }
+.reveal.d2{ transition-delay:.16s; }
+.reveal.d3{ transition-delay:.24s; }
+.reveal.d4{ transition-delay:.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal{ opacity:1; transform:none; transition:none; }
+  *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ==== Scrollbar ==== */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:var(--line-2); border-radius:6px; border:2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover{ background:var(--line-3); }
+::-webkit-scrollbar-track{ background:transparent; }
+
+/* ==== Responsive ==== */
+@media (max-width: 1100px) {
+  .section{ padding: 64px 32px; }
+  .section.hero{ padding: 72px 32px 48px; }
+  .footer{ padding: 48px 32px 32px; }
+  .stats-row{ grid-template-columns:repeat(2, 1fr); gap:24px; }
+  .zte-zone{ grid-template-columns: 50px minmax(0,1fr) auto; gap:16px; padding:18px 12px; }
+  .zte-zone-name{ font-size:16px; }
+  .zte-zone-pct{ font-size:24px; }
+  .uc-card{
+    grid-template-columns: 36px 130px minmax(0, 1fr) minmax(180px, 240px);
+    column-gap:16px;
+  }
+  .uc-card-title{ font-size:16px; }
+  .zta-data-inner{ grid-template-columns: 1fr 24px minmax(160px, 0.9fr) 24px 1fr; gap:10px; }
+  .zta-col-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .topbar{ padding: 0 16px; gap:10px; }
+  .brand-sub{ display:none; }
+  .nav-chapter span:not(.n){ display:none; }
+  .nav-chapter .n{ margin:0; font-size:13px; }
+  .nav-chapter{ padding: 0 10px; width:36px; justify-content:center; }
+  .tag.live{ display:none; }
+
+  .section{ padding: 48px 20px; }
+  .section.hero{ padding: 56px 20px 36px; }
+  .footer{ padding: 32px 20px 24px; }
+
+  .stats-row{ grid-template-columns:1fr; gap:24px; }
+  .zte-zone{
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "head cov" "content content";
+    row-gap:12px; padding:16px 12px;
+  }
+  .zte-zone-head{ grid-area: head; }
+  .zte-zone-coverage{ grid-area: cov; }
+  .zte-zone-content{ grid-area: content; }
+  .zte-zone-pct{ font-size:22px; }
+  .zte-zone-name{ font-size:15px; }
+  .footer-grid{ grid-template-columns:1fr; gap:32px; }
+
+  .chapter-marker{ gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+  .chapter-num{ font-size:12px; }
+  .chapter-line{ width:24px; }
+  .chapter-label{ font-size:10.5px; letter-spacing:.14em; }
+
+  .uc-card{
+    grid-template-columns: 36px 1fr;
+    padding:18px 20px; row-gap:8px;
+  }
+  .uc-card-cat{ grid-column:2; grid-row:1; flex-direction:row; align-items:center; padding-top:0; }
+  .uc-card-cat-name{ flex:1; }
+  .uc-card-num{ padding-left:0; margin-left:auto; }
+  .uc-card-title{ grid-column:2; grid-row:2; padding-top:0; }
+  .uc-card-voice{ grid-column:2; grid-row:3; padding-right:0; }
+  .uc-card-tags{ grid-column:2; grid-row:4; justify-content:flex-start; padding-top:6px; }
+  .uc-card-foot{ grid-column:2; grid-row:5; justify-content:flex-start; padding-top:8px; border-top:1px dashed var(--line); }
+
+  .zta-control-inner{ grid-template-columns:1fr; gap:16px; }
+  .zta-data-inner{ grid-template-columns:1fr; gap:12px; }
+  .zta-arrow{ display:none; }
+  .zta-col-grid{ grid-template-columns:repeat(4, 1fr); }
+  .zta-control-grid{ grid-template-columns:repeat(4, 1fr); }
+  .zta-pep-modes{ flex-direction:row; flex-wrap:wrap; }
+  .zta-pep-mode{ flex:1 1 calc(33.333% - 6px); min-height:44px; }
+  .zta-pep-foot{ display:none; }
+
+  .matrix-table tbody th{ min-width:200px; }
+
+  .fab-bar{ flex-wrap:wrap; padding:10px; border-radius:14px; gap:12px; }
+  .fab-cov-bar{ display:none; }
+  .fab-info{ gap:14px; }
+  .fab-stat-num{ font-size:16px; }
+
+  .drawer-head{ padding:24px 20px 16px; }
+  .drawer-body{ padding:20px; }
+  .drawer-title{ font-size:22px; }
+}
+
+@media (max-width: 540px) {
+  .footer-meta > span{ flex:1 1 100%; }
+  .zta-col-grid{ grid-template-columns:repeat(2, 1fr); }
+  .zta-control-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+
+/* ==== Iconography in chips / cards / drawer ==== */
+/* Chip leading icon */
+.chip-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:14px; height:14px; flex-shrink:0;
+  color: var(--cat-color, var(--ink-3));
+  transition: color .15s;
+}
+.chip-icon svg{ width:100%; height:100%; }
+.chip.active .chip-icon{ color: var(--bg); }
+
+/* UC card category icon (next to category name) */
+.uc-card-cat-name{ display:inline-flex; align-items:center; gap:6px; }
+.uc-card-cat-name::before{ display:none; }
+.uc-card-cat-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:14px; height:14px;
+  color: var(--cat-color, var(--ink-3));
+  flex-shrink:0;
+}
+.uc-card-cat-icon svg{ width:100%; height:100%; }
+
+/* Drawer header category icon */
+.drawer-cat-tag{ display:inline-flex; align-items:center; gap:8px; }
+.drawer-cat-tag::before{ display:none; }
+.drawer-cat-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:18px; height:18px;
+  color: var(--cat-color, var(--primary));
+  padding:4px;
+  background: color-mix(in srgb, var(--cat-color, var(--primary)) 12%, var(--bg-1));
+  border-radius:4px;
+  box-sizing: content-box;
+}
+.drawer-cat-icon svg{ width:100%; height:100%; }
+
+/* Vertical icon (in drawer vert chips) */
+.vert-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:16px; height:16px; flex-shrink:0;
+  color: var(--vert-color, var(--primary));
+}
+.vert-icon svg{ width:100%; height:100%; }
+
+/* Reg item layout with icon */
+.reg-item{ display:flex; gap:14px; align-items:flex-start; }
+.reg-item-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:32px; height:32px; flex-shrink:0;
+  color: var(--primary);
+  background: var(--primary-tint);
+  border:1px solid color-mix(in srgb, var(--primary) 25%, var(--line));
+  border-radius:8px;
+  margin-top:2px;
+}
+.reg-item-icon svg{ width:18px; height:18px; }
+.reg-item-body{ flex:1; min-width:0; }
+
+/* Eco item layout with icon */
+.eco-item{ display:flex; gap:14px; align-items:flex-start; }
+.eco-item-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:32px; height:32px; flex-shrink:0;
+  color: var(--ink-2);
+  background: var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  margin-top:2px;
+}
+.eco-item-icon svg{ width:18px; height:18px; }
+.eco-item-body{ flex:1; min-width:0; }
+
+/* ==== Filter detail toggle + extra chip rows ==== */
+.filter-toggle{
+  display:inline-flex; align-items:center; gap:8px;
+  height:40px; padding:0 14px;
+  border:1px solid var(--line-2); border-radius:10px;
+  background:var(--bg-1); color:var(--ink-2);
+  font-family:var(--font-sans); font-size:12.5px; font-weight:500;
+  letter-spacing:-0.005em; cursor:pointer;
+  transition:all .15s;
+  flex-shrink:0;
+}
+.filter-toggle:hover{ background:var(--bg-2); color:var(--ink); border-color:var(--line-3); transform:none; }
+.filter-toggle.on{ background: var(--ink-0); color:var(--bg); border-color:var(--ink-0); }
+.filter-toggle .filter-toggle-caret{ transition: transform .2s; }
+.filter-toggle.on .filter-toggle-caret{ transform: rotate(180deg); }
+
+.filter-detail{
+  margin-top:14px;
+  padding:16px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  display:flex; flex-direction:column; gap:14px;
+  animation: fdReveal .25s cubic-bezier(.2,.6,.2,1);
+}
+@keyframes fdReveal{ from{opacity:0; transform:translateY(-4px)} to{opacity:1; transform:none} }
+.filter-detail-row{
+  display:flex; align-items:flex-start; gap:14px;
+}
+.filter-detail-label{
+  flex-shrink:0; min-width:64px;
+  display:flex; flex-direction:column; gap:2px;
+  font-family:var(--font-display); font-size:12.5px; font-weight:500;
+  color:var(--ink); padding-top:8px;
+  letter-spacing:-0.005em;
+}
+.filter-detail-label .filter-detail-sub{
+  font-family:var(--font-mono); font-size:9px; font-weight:500;
+  color:var(--ink-3); letter-spacing:.14em; text-transform:uppercase;
+}
+
+/* Regulation chip variant — region tag instead of dot */
+.chip.reg-chip{ padding-left:6px; }
+.chip.reg-chip .reg-chip-region{
+  font-family:var(--font-mono); font-size:9px; font-weight:600;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  background:var(--bg-2); border:1px solid var(--line);
+  padding:2px 5px; border-radius:3px;
+  text-transform:uppercase;
+}
+.chip.reg-chip.active .reg-chip-region{
+  background: rgba(255,255,255,.15); border-color:rgba(255,255,255,.2); color:var(--bg);
+}
+
+/* ==== Drawer: Vertical chips + Regulation list ==== */
+.vert-grid{ display:flex; flex-wrap:wrap; gap:8px; }
+.vert-chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 14px;
+  background:var(--bg-1); border:1px solid var(--line);
+  border-radius:999px;
+  font-family:var(--font-sans); font-size:12.5px; font-weight:500;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+}
+.vert-dot{
+  width:8px; height:8px; border-radius:50%;
+  background:var(--vert-color, var(--primary));
+  flex-shrink:0;
+}
+
+.reg-list{ display:flex; flex-direction:column; gap:8px; }
+.reg-item{
+  padding:14px 16px;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.reg-head{
+  display:flex; align-items:center; gap:8px;
+  margin-bottom:6px;
+}
+.reg-tag{
+  font-family:var(--font-mono); font-size:11px; font-weight:600;
+  color:var(--primary); letter-spacing:.06em;
+  padding:3px 8px;
+  background:var(--primary-tint); border:1px solid color-mix(in srgb, var(--primary) 25%, var(--line));
+  border-radius:4px;
+}
+.reg-region{
+  font-family:var(--font-mono); font-size:9px; font-weight:500;
+  color:var(--ink-3); letter-spacing:.14em; text-transform:uppercase;
+  padding:2px 6px;
+  background:var(--bg-2); border:1px solid var(--line);
+  border-radius:3px;
+}
+.reg-full{
+  font-family:var(--font-display); font-size:13px; font-weight:500;
+  color:var(--ink); letter-spacing:-0.005em;
+  margin-bottom:4px;
+}
+.reg-scope{
+  font-family:var(--font-jp); font-size:11.5px; font-weight:300;
+  color:var(--ink-3);
+}
+
+/* ==== FAB Export Menu ==== */
+.fab-export-wrap{ position:relative; }
+.fab-export-menu{
+  position:absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background:var(--bg-1);
+  color:var(--ink);
+  border:1px solid var(--line-2);
+  border-radius:12px;
+  box-shadow: var(--shadow-lift);
+  padding:6px;
+  min-width:240px;
+  display:flex; flex-direction:column; gap:2px;
+  z-index:91;
+  animation: emReveal .15s ease-out;
+}
+@keyframes emReveal{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+.fab-export-menu button{
+  display:flex; align-items:center; gap:12px;
+  border:none; background:transparent;
+  text-align:left;
+  padding:10px 12px;
+  font-family:var(--font-sans); font-size:12.5px; font-weight:500;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+  cursor:pointer;
+  border-radius:8px;
+  transition:background .12s;
+  width:100%;
+}
+.fab-export-menu button:hover{ background:var(--bg-2); }
+.fab-export-menu button svg{ flex-shrink:0; color:var(--primary); }
+.fab-export-item-meta{ display:flex; flex-direction:column; gap:1px; line-height:1.3; }
+.fab-export-item-meta .sub{
+  font-family:var(--font-jp); font-size:10.5px; font-weight:300; color:var(--ink-3);
+}
+
+/* ==== Toast ==== */
+.toast{
+  position:fixed; bottom:120px; left:50%;
+  transform: translate(-50%, 12px);
+  background: var(--ink-0); color: var(--bg);
+  padding:11px 18px;
+  border-radius:999px;
+  font-family:var(--font-sans); font-size:12.5px; font-weight:500;
+  letter-spacing:-0.005em;
+  opacity:0; pointer-events:none;
+  transition: opacity .25s cubic-bezier(.2,.6,.2,1), transform .25s cubic-bezier(.2,.6,.2,1);
+  z-index:200;
+  box-shadow: 0 12px 32px rgba(0,23,68,.25);
+}
+.toast.show{ opacity:1; transform: translate(-50%, 0); }
+.toast.toast-warn{ background:var(--danger); }
+
+/* ==== Print Summary (screen=hidden, print=visible) ==== */
+.print-only{ display:none; }
+
+@media print{
+  @page{ size: A4; margin: 14mm 12mm; }
+  *{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  /* When body has .printing class, hide everything except the print summary */
+  body.printing > *:not(#printSummary){ display:none !important; }
+  body.printing #printSummary{ display:block; }
+  body{ background:#fff; }
+
+  /* Default print fallback — just hides chrome but keeps current view */
+  body:not(.printing) .topbar,
+  body:not(.printing) .fab-bar,
+  body:not(.printing) .drawer,
+  body:not(.printing) .drawer-backdrop,
+  body:not(.printing) .footer,
+  body:not(.printing) #filterSection,
+  body:not(.printing) .toast{ display:none !important; }
+
+  .uc-card{ break-inside:avoid; }
+  .ps-uc{ break-inside:avoid; }
+}
+
+#printSummary{
+  font-family:var(--font-display);
+  color:#0B1E3F;
+  background:#fff;
+  padding:0;
+}
+.ps-head{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding-bottom:14px; margin-bottom:18px;
+  border-bottom:2px solid #0B1E3F;
+}
+.ps-brand{
+  font-family:var(--font-mono); font-size:11px; color:#246CF7;
+  letter-spacing:.14em; font-weight:500; margin-bottom:6px;
+}
+.ps-title{
+  font-family:var(--font-display); font-size:22px;
+  font-weight:600; color:#0B1E3F; letter-spacing:-0.025em;
+  margin:0;
+}
+.ps-head-r{ text-align:right; }
+.ps-meta{
+  font-family:var(--font-mono); font-size:10px; color:#6B7A95;
+  letter-spacing:.14em; margin-bottom:8px; text-transform:uppercase;
+}
+.ps-stats{ display:flex; gap:20px; justify-content:flex-end; }
+.ps-stats > div{ display:flex; flex-direction:column; gap:2px; align-items:flex-end; }
+.ps-stat-num{
+  font-family:var(--font-display); font-size:22px;
+  font-weight:600; color:#0B1E3F; letter-spacing:-0.025em; line-height:1;
+}
+.ps-stat-label{
+  font-family:var(--font-mono); font-size:8.5px; color:#6B7A95;
+  letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+}
+.ps-body{ display:flex; flex-direction:column; gap:14px; }
+.ps-uc{
+  border:1px solid #E1E6EE; border-left:3px solid #246CF7;
+  border-radius:6px; padding:12px 14px;
+  page-break-inside: avoid;
+}
+.ps-uc-head{
+  display:flex; align-items:center; gap:10px; margin-bottom:6px;
+}
+.ps-uc-num{
+  font-family:var(--font-mono); font-size:10px; font-weight:600;
+  color:#6B7A95; letter-spacing:.08em;
+}
+.ps-uc-cat{
+  font-family:var(--font-mono); font-size:9px; font-weight:700;
+  color:#fff; padding:2px 6px; border-radius:3px;
+  letter-spacing:.06em;
+}
+.ps-uc-title{
+  font-family:var(--font-display); font-size:14px; font-weight:600;
+  color:#0B1E3F; letter-spacing:-0.015em; margin:0; flex:1;
+}
+.ps-uc-id{
+  font-family:var(--font-mono); font-size:10px; color:#A3ADBF;
+  letter-spacing:.06em;
+}
+.ps-uc-voice{
+  font-family:"Noto Sans JP", sans-serif; font-weight:300;
+  font-size:11.5px; color:#3A4B6B; line-height:1.6;
+  padding:6px 10px; background:#F1F4F8; border-radius:4px;
+  margin-bottom:8px;
+}
+.ps-uc-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;
+  margin-bottom:8px;
+}
+.ps-uc-grid > div{
+  display:flex; flex-direction:column; gap:2px;
+}
+.ps-k{
+  font-family:var(--font-mono); font-size:8.5px; color:#6B7A95;
+  letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+}
+.ps-v{
+  font-family:"Noto Sans JP", sans-serif; font-size:10.5px; color:#0B1E3F;
+  line-height:1.4;
+}
+.ps-uc-caps .ps-k{ margin-bottom:4px; display:block; }
+.ps-caps{ display:flex; flex-wrap:wrap; gap:4px; }
+.ps-cap{
+  font-family:var(--font-mono); font-size:9.5px; color:#3A4B6B;
+  background:#F7F9FB; border:1px solid #E1E6EE;
+  padding:2px 6px; border-radius:3px;
+}
+.ps-foot{
+  margin-top:18px; padding-top:10px;
+  border-top:1px solid #E1E6EE;
+  font-family:var(--font-mono); font-size:9px; color:#6B7A95;
+  letter-spacing:.06em; text-align:center;
+}
+
+@media (max-width: 820px){
+  .filter-toggle{ height:36px; font-size:12px; }
+  .filter-detail-row{ flex-direction:column; gap:8px; }
+  .filter-detail-label{ flex-direction:row; align-items:baseline; padding-top:0; }
+  .fab-export-menu{ right:auto; left:50%; transform:translateX(-50%); min-width:220px; }
+}
+</style>
+</head>
+<body data-theme="paper">
+
+<!-- ============================================================
+     TOP BAR
+     ============================================================ -->
+<header class="topbar" role="navigation" aria-label="Compass">
+  <a href="#" class="brand" aria-label="Compass">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.25" style="color:var(--ink)"/>
+        <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5" style="color:var(--ink)"/>
+        <circle cx="16" cy="16" r="3" fill="var(--primary)"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-title"><em>Compass</em></span>
+      <span class="brand-sub">Zscaler · Use Case Explorer</span>
+    </div>
+  </a>
+
+  <div class="spacer"></div>
+
+  <nav class="nav-chapters" role="tablist" aria-label="表示モード">
+    <button class="nav-chapter on" data-view="grid" role="tab" aria-pressed="true"><span class="n">01</span><span id="lblViewCard">Catalog</span></button>
+    <button class="nav-chapter" data-view="matrix" role="tab" aria-pressed="false"><span class="n">02</span><span id="lblViewMatrix">Matrix</span></button>
+    <button class="nav-chapter" data-view="coverage" role="tab" aria-pressed="false"><span class="n">03</span><span id="lblViewCoverage">Coverage</span></button>
+    <button class="nav-chapter" data-view="zta" role="tab" aria-pressed="false"><span class="n">04</span><span id="lblViewZTA">ZTA Map</span></button>
+  </nav>
+
+  <div class="spacer"></div>
+
+  <div class="top-meta">
+    <span class="tag live" id="visibleCount"><span class="dot"></span>Live</span>
+    <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
+      <svg viewBox="0 0 20 20" fill="currentColor" id="theme-icon">
+        <path d="M10 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 11a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm7-4a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm11.66-5.66a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zM5.46 14.54a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zm10.2 0a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41zM5.46 5.46a1 1 0 010-1.41l-.71-.71a1 1 0 011.41-1.41l.71.71a1 1 0 01-1.41 2.82zM10 6a4 4 0 100 8 4 4 0 000-8z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="section hero">
+  <div class="container">
+    <div class="chapter-marker reveal">
+      <span class="chapter-num">Compass · 2026</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-label" id="heroEyebrow">Use Case Explorer · 公開ツール</span>
+    </div>
+    <div class="kicker reveal d1" id="heroKicker">Reverse-lookup, by use case.</div>
+    <h1 class="h-display reveal d1" id="heroTitle" style="font-size:clamp(36px, 6vw, 76px); line-height:1.05; font-weight:500; margin:0 0 28px; max-width:18ch;">
+      機能カタログではなく、<br><em>課題</em>から逆引きする。
+    </h1>
+    <p class="lede-jp reveal d2" id="heroLede">
+      Compass は、Zscaler のケーパビリティをユースケース起点で逆引きするための公開ツール。
+      機能を並べるのではなく、お客様が直面している課題から「どの設計思想で解けるか」を見つけ出すための地図として設計しました。
+    </p>
+
+    <div class="stats-row reveal d3">
+      <div>
+        <div class="stat-label" id="lblUC">Use cases</div>
+        <div class="stat-value">
+          <span class="metric-lg num" id="ucTotal">0</span>
+        </div>
+        <div class="stat-caption">All cataloged scenarios</div>
+      </div>
+      <div>
+        <div class="stat-label" id="lblCat">Categories</div>
+        <div class="stat-value">
+          <span class="metric-lg num" id="catTotal">0</span>
+        </div>
+        <div class="stat-caption">Challenge domains</div>
+      </div>
+      <div>
+        <div class="stat-label" id="lblZT">ZT pillars</div>
+        <div class="stat-value">
+          <span class="metric-lg num">5</span>
+        </div>
+        <div class="stat-caption">CISA ZTMM v2.0</div>
+      </div>
+      <div>
+        <div class="stat-label" id="lblEco">Eco integrations</div>
+        <div class="stat-value">
+          <span class="metric-lg num" id="ecoTotal">0</span>
+        </div>
+        <div class="stat-caption">Partner categories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============================================================
+     FILTERS (Catalog のみ表示)
+     ============================================================ -->
+<section class="section tight" id="filterSection">
+  <div class="container">
+    <div class="chapter-marker reveal">
+      <span class="chapter-num" id="filterNum">01</span>
+      <span class="chapter-line"></span>
+      <span class="chapter-label" id="filterLabel">Filter & Search · 絞り込み</span>
+    </div>
+
+    <div class="toolbar reveal d1">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="課題・ソリューション・業種・コンプライアンスで検索 (例: ランサムウェア, ZPA, 製造, FISC)" aria-label="検索"/>
+      </div>
+      <button class="btn ghost filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterDetail">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4"/></svg>
+        <span>詳細フィルター</span>
+        <svg class="filter-toggle-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+
+    <div class="chip-row reveal d2" id="categoryChips" role="group" aria-label="カテゴリ"></div>
+
+    <div class="filter-detail" id="filterDetail" hidden>
+      <div class="filter-detail-row">
+        <span class="filter-detail-label">業種<span class="filter-detail-sub">Vertical</span></span>
+        <div class="chip-row" id="verticalChips" role="group" aria-label="業種"></div>
+      </div>
+      <div class="filter-detail-row">
+        <span class="filter-detail-label">コンプライアンス<span class="filter-detail-sub">Compliance</span></span>
+        <div class="chip-row" id="regulationChips" role="group" aria-label="コンプライアンス"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAIN VIEW
+     ============================================================ -->
+<section class="section" style="padding-top:24px;">
+  <div class="container">
+    <div id="ucGrid" class="uc-grid"></div>
+    <div id="ucMatrix" class="matrix-wrap" hidden></div>
+    <div id="ucCoverage" class="coverage-view" hidden></div>
+    <div id="ucZTA" class="zta-view" hidden></div>
+    <div id="emptyState" class="empty" hidden>
+      <h3 id="lblEmptyTitle">該当するユースケースが見つかりません</h3>
+      <p id="lblEmptyHint">検索キーワードを変えるか、カテゴリフィルタをリセットしてみてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Print-only summary, populated on demand -->
+<section id="printSummary" class="print-only" aria-hidden="true">
+  <div id="printSummaryBody"></div>
+</section>
+
+<!-- ============================================================
+     FAB BAR
+     ============================================================ -->
+<div class="fab-bar" id="fabBar" role="region" aria-label="選択中のユースケース">
+  <div class="fab-info">
+    <div class="fab-stat"><span class="fab-stat-num" id="fabSelCount">0</span><span class="fab-stat-label">Selected</span></div>
+    <div class="fab-stat"><span class="fab-stat-num" id="fabSolCount">0</span><span class="fab-stat-label">Capabilities</span></div>
+    <div class="fab-stat"><span class="fab-stat-num" id="fabCovPct">0%</span><span class="fab-stat-label">Coverage</span></div>
+    <div class="fab-cov-bar" aria-hidden="true"><div class="fab-cov-fill" id="fabCovFill" style="width:0%"></div></div>
+  </div>
+  <div class="fab-actions">
+    <button class="btn accent" id="fabViewCov">Coverage →</button>
+    <div class="fab-export-wrap">
+      <button class="btn" id="fabExportBtn" aria-haspopup="true" aria-expanded="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        <span>Export</span>
+      </button>
+      <div class="fab-export-menu" id="fabExportMenu" hidden role="menu">
+        <button data-export="print" role="menuitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="6" rx="1"/><rect x="4" y="9" width="16" height="9" rx="2"/><rect x="6" y="15" width="12" height="6" rx="1"/><circle cx="17" cy="12" r=".8"/></svg>
+          <div class="fab-export-item-meta"><div>1ページサマリ印刷</div><div class="sub">PDF として保存可</div></div>
+        </button>
+        <button data-export="markdown" role="menuitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15V9l3 4 3-4v6M17 9v6M14 12l3 3 3-3"/></svg>
+          <div class="fab-export-item-meta"><div>Markdown コピー</div><div class="sub">Slack / Notion / メール向け</div></div>
+        </button>
+        <button data-export="csv" role="menuitem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <div class="fab-export-item-meta"><div>CSV ダウンロード</div><div class="sub">Excel で開ける（UTF-8 BOM）</div></div>
+        </button>
+      </div>
+    </div>
+    <button class="btn danger" id="fabClear">Clear</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     DRAWER
+     ============================================================ -->
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <span class="drawer-cat-tag" id="drawerCat"></span>
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="閉じる">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    具体的な構成・価格・契約条件については、Zscaler 認定パートナー様または Zscaler Japan 営業担当までお問い合わせください。本ツールは情報提供を目的とし、特定のソリューション選定を保証するものではありません。
+  </div>
+</aside>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h4 id="lblFootAboutH">About <em>Compass</em></h4>
+        <p id="lblFootAbout">Compass は、Zscaler のケーパビリティをユースケース起点で逆引きする公開ツール。お客様・パートナー様の双方が「Zscaler の全体像」を俯瞰できる場所を提供することを目的としています。</p>
+      </div>
+    </div>
+    <div class="footer-disclaimer" id="footDisclaimer">
+      <strong>Disclaimer:</strong> 本ツールは Zscaler のソリューション理解を促進する情報提供サイトであり、特定の製品購入や契約を勧誘するものではありません。具体的な提案・見積もり・PoC については、お取引先のパートナー様または Zscaler Japan 営業までご連絡ください。掲載内容は v0.12 時点の主要ユースケースに基づく整理であり、随時更新されます。
+    </div>
+    <div class="footer-meta">
+      <span class="ztelier-tag">Compass · Ztelier Edition v1.3</span>
+      <span>v0.12 · Released May 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+const C=[
+{id:"sa",n:"セキュアアクセス",c:"var(--c-sa)",ic:"SA",d:"VPN→ZTNA移行、リモートワーカー、M&A統合、ブラウザセキュリティ、レガシー/モバイル",uc:[
+{id:"sa1",t:"VPN→ZTNA移行",v:"VPNの脆弱性が放置されている",s:["ZPA","ZPA Private Service Edge","Browser Isolation","ZPA for Legacy Apps","ZPA Unlimited AppSegment","Zero Trust App Segment (500 count)","App Protection","AI/ML Segmentation, ZPA-PSE unlimited"],eco:["epp","idp"],zt:["ID","NW","AW"]},
+{id:"sa2",t:"リモートワーカーの保護",v:"在宅勤務者のアクセスを安全にしたい",s:["ZIA","ZPA","ZDX","Zero Trust Browser"],eco:["idp","epp","uem"],zt:["ID","DV","NW","AW"]},
+{id:"sa3",t:"M&A時のアクセス統合",v:"買収先とのネットワーク統合に時間がかかりすぎる",s:["ZPA","ZIA","B2B Exchange","ZPA Extranet Application","Partner ZTNA"],eco:["idp"],zt:["ID","NW"]},
+{id:"sa4",t:"特権アクセス管理",v:"サーバー管理者のアクセス経路が把握できない",s:["ZPA Privileged Remote Access","Deception","ZPA PRA - Flex Data","ZPA PRA Advanced Flex Hours","Advanced Decoys"],eco:["idp","pam","siem"],zt:["ID","AW"]},
+{id:"sa5",t:"BYOD/非管理端末のアクセス",v:"私物PCからもセキュアにアクセスさせたい",s:["Zero Trust Browser","Browser Isolation","ZPA","Clientless Access Platform","Browser Isolation Advanced (DP)","Browser Isolation Unlimited (CTP)"],eco:["idp","uem"],zt:["ID","DV","AW"]},
+{id:"sa6",t:"拠点ネットワークのZT化",v:"拠点のFW/NAC/VLANが複雑化している",s:["Zero Trust Branch","Device Segmentation","AI/ML Segmentation, ZPA-PSE unlimited","ZPA Extranet Application"],eco:["sdwan_ext","ot_sec"],zt:["NW","DV"]},
+{id:"sa7",t:"レガシーアプリ・公開Webアプリの保護統合",v:"古い社内アプリやSAP/メインフレームのZT化が進まない",s:["ZPA for Legacy Apps","ZPA Unlimited AppSegment","Zero Trust App Segment (500 count)","Clientless Access Platform","App Protection"],eco:["idp","epp"],zt:["ID","NW","AW"]},
+{id:"sa8",t:"IoTデバイスのゼロトラスト接続",v:"工場・物流・現場のIoT/セルラー端末まで保護できていない",s:["Zscaler Cellular Service","ZSIM Additional Data","ZDX"],eco:["uem","idp"],zt:["DV","NW","AW"]}
+]},
+{id:"tp",n:"脅威防御",c:"var(--c-tp)",ic:"TP",d:"ランサムウェア、APT、ラテラルムーブメント、SOC自動化、ITDR、脅威ハンティング",uc:[
+{id:"tp1",t:"ランサムウェア対策",v:"感染拡大を最小限に止めたい",s:["ZIA Advanced Threat Protection","Sandbox","Microsegmentation","Deception","Firewall Advanced","Zscaler ITDR","Advanced Decoys"],eco:["epp","siem","soar","ndr"],zt:["NW","AW","DV"]},
+{id:"tp2",t:"標的型攻撃（APT）対策",v:"国家支援型攻撃への対応が必要",s:["ZIA Cyber Threat Protection","Sandbox","Deception","Risk360","Firewall Advanced","Zscaler ITDR","Advanced Decoys"],eco:["epp","siem","ti","email_sec"],zt:["NW","AW","ID"]},
+{id:"tp3",t:"ラテラルムーブメント防止",v:"一度侵入されると内部で自由に移動される",s:["Microsegmentation","ZPA","Zero Trust Branch","Deception"],eco:["epp","ndr"],zt:["NW","AW"]},
+{id:"tp4",t:"SOC効率化・自動化",v:"アラート過多でアナリストが疲弊している",s:["Data Fabric for Security","Risk360","Zscaler Log Integration","Zscaler Thread Hunting Essential","Zscaler Thread Hunting Advanced","Zscaler SOC Workbench","ZIA Traffic Capture Advanced"],eco:["siem","soar","xdr"],zt:["ID","NW","AW","DV","DA"]},
+{id:"tp5",t:"フィッシング・BEC対策",v:"巧妙化するフィッシングメールを止めたい",s:["ZIA Advanced Threat Protection","Browser Isolation","Zero Trust Browser"],eco:["email_sec","epp","ti"],zt:["NW","AW","ID"]},
+{id:"tp6",t:"ID基盤侵害の検知・対応 (ITDR)",v:"AD/Entra IDが侵害された時の検知が遅い",s:["Zscaler ITDR","Deception","Risk360","Advanced Decoys"],eco:["idp","siem","epp"],zt:["ID","AW"]},
+{id:"tp7",t:"マネージド脅威ハンティング & SOC強化",v:"24x7のSOC運用やプロアクティブなハンティングが追いつかない",s:["Zscaler Thread Hunting Essential","Zscaler Thread Hunting Advanced","Zscaler SOC Workbench","Zscaler UVM"],eco:["siem","soar","xdr"],zt:["ID","NW","AW","DV","DA"]},
+{id:"tp8",t:"Deceptionによる能動的防御",v:"受動的に待つだけでなく、攻撃者を能動的に欺いて炙り出したい",s:["Deception","Advanced Decoys","Zscaler ITDR","Risk360","ZIA Cyber Threat Protection"],eco:["siem","soar","epp","ti","ndr"],zt:["ID","DV","NW","AW","DA"]}
+]},
+{id:"dp",n:"データ保護",c:"var(--c-dp)",ic:"DP",d:"DLP全チャネル、情報漏洩防止、DSPM、分類エンジン",uc:[
+{id:"dp1",t:"機密データの外部流出防止",v:"退職者がデータを持ち出しているかもしれない",s:["ZIA DLP","Email DLP","Endpoint DLP","DSPM","In-line DLP","Classification and Encryption Advanced"],eco:["epp","siem","dlp_ext"],zt:["DA","AW","NW"]},
+{id:"dp2",t:"BYOD環境のデータ保護",v:"私物端末から業務アプリを安全に使わせたい",s:["Browser Isolation","Zero Trust Browser","CASB","Browser Isolation Advanced (DP)"],eco:["uem","idp"],zt:["DA","DV","AW"]},
+{id:"dp3",t:"クラウドストレージのデータ保護",v:"S3/Blob/GCSの公開設定ミスが怖い",s:["DSPM","CASB"],eco:["cspm_ext","siem"],zt:["DA","AW"]},
+{id:"cg2",t:"業界規制への対応",v:"PCI DSS/GDPR/個人情報保護法への準拠証明",s:["DLP (全チャネル)","DSPM","Data Fabric for Security","Classification and Encryption Advanced","Extended Log Store"],eco:["grc","siem","dlp_ext"],zt:["DA","AW","NW"]},
+{id:"cg3",t:"データ主権・国内データ保管要件",v:"国内法令でログ・データの域内保管が必要",s:["ZIA In-Country Logging Service","Private Nanolog Cluster","Extended Log Store"],eco:["grc","siem"],zt:["DA","NW"]}
+]},
+{id:"cs",n:"クラウド/SaaS制御",c:"var(--c-cs)",ic:"CS",d:"シャドーIT、CASB、SSPM、SaaSサプライチェーン、ワークロード保護",uc:[
+{id:"cs1",t:"シャドーIT対策",v:"社員が勝手にSaaSを使っていて把握できない",s:["ZIA CASB (Inline)","SaaS Security","SaaS Apps (API)"],eco:["idp","siem"],zt:["AW","ID"]},
+{id:"cs2",t:"SaaS設定ミスの検出",v:"M365やSalesforceの設定が適切か不安",s:["SSPM","SaaS Supply Chain Security","SaaS Apps (API)"],eco:["siem","itsm"],zt:["AW"]},
+{id:"cs3",t:"マルチクラウドワークロード保護",v:"AWS/Azure/GCPのワークロード通信を保護したい",s:["Workload Communications","Workload Segmentation","DSPM","ZT for Workload Advanced Plus","ZT for Workload Gateway Advanced"],eco:["cspm_ext","siem"],zt:["AW","NW"]}
+]},
+{id:"dx",n:"デジタルエクスペリエンス",c:"var(--c-dx)",ic:"DX",d:"UX可視化、パフォーマンス監視、ISP品質管理",uc:[
+{id:"dx1",t:"リモートワーク品質の可視化",v:"在宅勤務者から『遅い』と言われるが原因不明",s:["ZDX","ZDX Copilot","ZDX Hosted Monitoring Probes"],eco:["uem","itsm"],zt:["DV","NW","AW"]},
+{id:"dx2",t:"SaaSパフォーマンス監視",v:"M365が遅い時の原因切り分けをしたい",s:["ZDX Advanced","ZDX Advanced Plus","ZIA Traffic Capture Advanced"],eco:["apm","itsm"],zt:["AW","NW"]},
+{id:"dx3",t:"ISP品質の把握と最適化",v:"ISP起因の障害を早期検知・迂回したい",s:["ZDX Network Intelligence","ZDX Managed Monitoring","ZDX Hosted Monitoring Probes"],eco:["apm","itsm"],zt:["NW"]}
+]},
+{id:"ai",n:"AIセキュリティ",c:"var(--c-ai)",ic:"AI",d:"AI利用制御、LLMデータ流出防止、AI開発保護、AI資産管理",uc:[
+{id:"ai1",t:"生成AIの利用可視化・制御",v:"ChatGPTに機密情報を入力していないか心配",s:["AI Visibility & Control","ZIA GenAI App Control","AI-SPM"],eco:["dlp_ext","siem","idp"],zt:["AW","DA","ID"]},
+{id:"ai2",t:"AI開発環境の保護",v:"社内AIモデルの開発環境をセキュアに保ちたい",s:["AI Protect","AI Runtime Guardrails","AI Red Teaming"],eco:["cspm_ext","siem"],zt:["AW","DA"]},
+{id:"ai3",t:"AI資産の棚卸し・ガバナンス",v:"社内でどんなAIが使われているか見えない",s:["AI Asset Management","AI-SPM","AI Visibility & Control"],eco:["siem","itsm","grc"],zt:["AW","DA","ID"]},
+{id:"ai4",t:"エージェンティックAIのセキュリティ",v:"自律AIエージェントの動作を制御したい",s:["AI Runtime Guardrails","AI Red Teaming","MCP Gateway"],eco:["siem","idp"],zt:["AW","ID"]}
+]},
+{id:"ot",n:"OT/IoTセキュリティ",c:"var(--c-ot)",ic:"OT",d:"工場・制御系保護、IoTセグメンテーション、ZTブランチ",uc:[
+{id:"ot1",t:"工場/OT環境のセキュリティ",v:"工場のネットワークがフラットで全滅リスクがある",s:["Zero Trust Branch","Device Segmentation","Privileged Remote Access"],eco:["ot_sec","ndr","siem"],zt:["NW","DV"]},
+{id:"ot2",t:"IoTデバイスの可視化・制御",v:"管理されていないデバイスが多すぎる",s:["Device Segmentation","Zero Trust Branch"],eco:["uem","ot_sec"],zt:["DV","NW"]},
+{id:"ot3",t:"請負業者のOTリモートアクセス",v:"保守ベンダーのリモート接続を安全にしたい",s:["Privileged Remote Access","Zero Trust Branch","ZPA"],eco:["pam","ot_sec"],zt:["ID","NW","DV"]}
+]},
+{id:"sc",n:"サプライチェーン対策",c:"var(--c-sc)",ic:"SC",d:"サードパーティリスク、B2B通信セキュリティ",uc:[
+{id:"sc1",t:"委託先アクセス管理",v:"ベンダーの自社環境アクセスのリスクを制御したい",s:["ZPA (App Segmentation)","Zero Trust Browser","Browser Isolation","Deception","Clientless Access Platform","Partner ZTNA"],eco:["idp","tprm"],zt:["ID","AW"]},
+{id:"sc2",t:"サプライチェーン攻撃防御",v:"SolarWinds型の攻撃に備えたい",s:["ZIA Inline Inspection","Microsegmentation","SaaS Supply Chain Security","Sandbox"],eco:["epp","siem","ti"],zt:["NW","AW"]},
+{id:"sc3",t:"B2B安全通信基盤",v:"パートナー企業とのデータ連携を安全に効率化したい",s:["B2B Exchange","ZPA","Zero Trust Branch","ZPA Extranet Application","Partner ZTNA"],eco:["idp","tprm"],zt:["NW","AW","ID"]},
+{id:"cg4",t:"サプライチェーン認定制度（SCS★3・★4）対応",v:"取引先からSCS★3/★4の取得を求められている／自社で取得して取引機会を確保したい",s:["Risk360","Zscaler UVM","B2B Exchange","ZPA Extranet Application","PRA Advanced","ZPA PRA Advanced Flex Hours","In-line DLP","Endpoint DLP","Classification and Encryption Advanced","Sandbox Advanced","Firewall Advanced","Zero Trust Browser","Extended Log Store","AI/ML Segmentation, ZPA-PSE unlimited"],eco:["grc","siem","tprm","vm_ext"],zt:["ID","DV","NW","AW","DA"]}
+]},
+{id:"ir",n:"インフラレジリエンス",c:"var(--c-ir)",ic:"IR",d:"BCP/DR、冗長化、フェイルオーバー",uc:[
+{id:"ir1",t:"拠点障害時の事業継続",v:"DCが止まっても業務を止めたくない",s:["Zscaler Resilience","ZPA Private Service Edge","Zero Trust Branch","AI/ML Segmentation, ZPA-PSE unlimited"],eco:["dr_backup","itsm"],zt:["NW","AW"]},
+{id:"ir2",t:"クラウド障害への備え",v:"Zscaler自体が落ちた場合のフォールバックが必要",s:["Zscaler Resilience","ZPA Private Service Edge","AI/ML Segmentation, ZPA-PSE unlimited"],eco:["dr_backup"],zt:["NW","AW"]}
+]},
+{id:"ap",n:"資産管理・態勢管理",c:"var(--c-ap)",ic:"AP",d:"攻撃面管理、*SPM、脆弱性管理、Risk360、EASM/CAASM統合",uc:[
+{id:"ap1",t:"IT資産の可視化・リスク評価",v:"攻撃面がどれだけ広いか把握できていない",s:["Asset Exposure Management","Risk360","Unified Vulnerability Management"],eco:["vm_ext","siem","itsm"],zt:["DV","NW","AW"]},
+{id:"ap2",t:"クラウド/SaaS態勢管理",v:"IaaS設定ミスやSaaS権限管理が追いつかない",s:["DSPM","SSPM","AI-SPM"],eco:["cspm_ext","siem"],zt:["AW","DA"]},
+{id:"ap3",t:"統合リスクスコアリング",v:"全体リスクを経営層にわかりやすく報告したい",s:["Risk360","Data Fabric for Security","Asset Exposure Management"],eco:["grc","siem"],zt:["ID","NW","AW","DV","DA"]},
+{id:"ap4",t:"攻撃表面管理（外部・内部統合）",v:"外から見えるリスクと内部資産の露出を統合管理したい",s:["Zscaler EASM (User)","Zscaler EASM (Asset)","Asset Exposure Management","Risk360"],eco:["vm_ext","grc","siem"],zt:["DV","AW"]},
+{id:"cg1",t:"ゼロトラスト成熟度の向上",v:"経営層にZTの進捗を定量的に報告したい",s:["Risk360","Zscaler Log Integration","Extended Log Store","AI/ML Segmentation, ZPA-PSE unlimited"],eco:["siem","grc"],zt:["ID","NW","AW","DV","DA"]}
+]},
+{id:"gr",n:"グローバル/地域要件",c:"var(--c-gr)",ic:"GR",d:"中国オペレーション、地域固有のコンプライアンス・通信要件",uc:[
+{id:"gr1",t:"中国拠点・出張者の通信品質確保",v:"中国拠点や出張者の通信が遅く業務に支障が出ている",s:["China Premium Access","ZIA China Access Backup"],eco:["itsm"],zt:["NW"]},
+{id:"gr2",t:"中国国内向けSaaS/業務通信の最適化",v:"中国国内のSaaS/業務システムへの接続を高速化したい",s:["China Premium Plus (Hosted SE)","China Premium Plus - Domestic Bandwidth"],eco:["itsm"],zt:["NW","AW"]},
+{id:"gr3",t:"中国↔海外間の業務通信",v:"中国〜海外間の通信のパフォーマンスとコンプライアンス両立",s:["China Premium Plus - International Bandwidth","China Premium Plus (Hosted SE)"],eco:["grc"],zt:["NW","AW"]}
+]},
+{id:"nw",n:"ネットワーク/IP要件",c:"var(--c-nw)",ic:"NW",d:"静的送信元IP、プレミアムDC、低レイテンシ要件",uc:[
+{id:"nw1",t:"特定送信元IP要件（SaaS Allowlist対応）",v:"SaaS側のIPアロー要件で固定送信元IPが必要",s:["Source IP Anchoring (SIPA)","Zscaler Managed Dedicated IP (ENAT)"],eco:["itsm"],zt:["NW","AW"]},
+{id:"nw2",t:"プレミアムDC/低レイテンシ要件",v:"金融系などで低レイテンシ通信が必須",s:["Zscaler DC Access","ZDX Hosted Monitoring Probes"],eco:["apm"],zt:["NW"]}
+]}
+];
+
+const ECO={
+epp:{n:"Endpoint Protection (EPP/EDR/XDR)",z:"Device: Threat Protection",r:"端末レベルの脅威検知・対応",i:"デバイスポスチャ連携でリスクベースアクセス制御"},
+idp:{n:"Identity Provider (IdP/IGA)",z:"Identity: User Identity",r:"ユーザー認証・認可の基盤",i:"SAML/OIDC連携、SCIM自動プロビジョニング"},
+pam:{n:"Privileged Access Mgmt (PAM)",z:"Identity: Privileged Access",r:"特権アカウントのセッション管理・記録",i:"ZPA経由の特権セッションルーティング"},
+siem:{n:"SIEM / Security Analytics",z:"Cross-Pillar: Visibility",r:"イベント集約・相関分析",i:"NSS/LSS連携、Data Fabric for Security"},
+soar:{n:"SOAR / Orchestration",z:"Cross-Pillar: Automation",r:"インシデント対応の自動化",i:"Zscaler API連携による自動対処"},
+xdr:{n:"XDR / Extended Detection",z:"Cross-Pillar: Detection",r:"エンドポイント・ネットワーク横断検知",i:"Data Fabric連携、アラート集約・相関"},
+ndr:{n:"Network Detection (NDR)",z:"Network: Visibility",r:"内部トラフィック異常検知",i:"Zscalerメタデータとの相関分析"},
+uem:{n:"Unified Endpoint Mgmt (UEM)",z:"Device: Compliance",r:"デバイス構成管理・コンプライアンス",i:"ZCCデバイスポスチャ連携"},
+ti:{n:"Threat Intelligence (TIP)",z:"Cross-Pillar: TI",r:"脅威インテリジェンスの集約",i:"Custom URL/IPカテゴリへの自動フィード"},
+email_sec:{n:"Email Security Gateway",z:"App: Security",r:"フィッシング・BEC防御",i:"Email DLPとの統合ポリシー"},
+ot_sec:{n:"OT Security / Industrial Detection",z:"Device: OT/ICS",r:"産業制御システムの異常検知",i:"ZT Branch / Device Segmentation資産連携"},
+itsm:{n:"IT Service Management",z:"Cross-Pillar: Automation",r:"インシデント・変更管理ワークフロー",i:"ZDX/Risk360 Webhook連携"},
+apm:{n:"Application Performance (APM)",z:"App: Performance",r:"サーバー側パフォーマンス監視",i:"ZDXスコアとの相関分析"},
+grc:{n:"GRC Platform",z:"Cross-Pillar: Governance",r:"リスク・コンプライアンス統合管理",i:"Risk360 API連携"},
+tprm:{n:"Third-Party Risk Mgmt",z:"Identity: Supply Chain",r:"サードパーティリスク評価",i:"ZPAアクセスログのリスク反映"},
+cspm_ext:{n:"Cloud Security Posture (CSPM)",z:"App: Security",r:"IaaS/PaaS設定監査",i:"DSPM/AI-SPMとのクロス相関"},
+vm_ext:{n:"Vulnerability Management",z:"Device: Vuln Mgmt",r:"脆弱性スキャン・優先度付け",i:"UVM統合ダッシュボード"},
+dr_backup:{n:"DR/Backup Infrastructure",z:"Network: Resilience",r:"災害復旧・バックアップ",i:"Zscaler Resilience DR連携設計"},
+dlp_ext:{n:"Data Classification / Labeling",z:"Data: Categorization",r:"データ分類・ラベル付け",i:"DLP/DSPMの分類エンジン連携"},
+sdwan_ext:{n:"SD-WAN Infrastructure",z:"Network: Connectivity",r:"拠点間WAN最適化",i:"ZT Branch統合（WAN最適化を吸収）"}
+};
+
+const ZTMM_MAP={
+sa1:["I","N","A"],sa2:["I","D","N","A"],sa3:["I","N"],sa4:["I","A"],sa5:["I","D","A"],sa6:["N","D"],sa7:["I","N","A"],sa8:["D","N","A"],
+tp1:["N","D","A"],tp2:["N","A","D"],tp3:["N","A"],tp4:["I","D","N","A","DA"],tp5:["I","A"],tp6:["I","A"],tp7:["I","N","A","D","DA"],tp8:["I","D","N","A","DA"],
+dp1:["DA","A"],dp2:["DA","D","A"],dp3:["DA","A"],
+cs1:["A","DA"],cs2:["A"],cs3:["A","N"],
+dx1:["D","N"],dx2:["A","N"],dx3:["N"],
+ai1:["A","DA"],ai2:["A","DA"],ai3:["A","DA"],ai4:["A","I"],
+ot1:["N","D"],ot2:["D","N"],ot3:["I","N"],
+sc1:["I","A"],sc2:["A","N"],sc3:["N","A"],
+ir1:["N","A"],ir2:["N","A"],
+ap1:["D","A"],ap2:["A","DA"],ap3:["I","D","N","A","DA"],ap4:["D","A"],
+cg1:["I","D","N","A","DA"],cg2:["DA","A"],cg3:["DA","N"],cg4:["I","D","N","A","DA"],
+gr1:["N"],gr2:["N","A"],gr3:["N","A"],
+nw1:["N","A"],nw2:["N"]
+};
+
+const ARCH={
+  zones:[
+    {id:"users", name:"Secure Users",    jp:"ユーザー保護",    code:"USR", color:"var(--z-users)", slots:[
+      {id:"ZIA",label:"ZIA (SWG/FW/DNS)"},
+      {id:"ZPA",label:"ZPA (ZTNA)"},
+      {id:"ZDX",label:"ZDX (DEX)"},
+      {id:"Browser Isolation",label:"Browser Isolation"},
+      {id:"Zero Trust Browser",label:"Zero Trust Browser"}
+    ]},
+    {id:"work", name:"Secure Workloads", jp:"ワークロード保護", code:"WRK", color:"var(--z-work)", slots:[
+      {id:"Workload Communications",label:"Workload Comm"},
+      {id:"Workload Segmentation",label:"Workload Segment"},
+      {id:"Microsegmentation",label:"Microsegmentation"},
+      {id:"DSPM",label:"DSPM"}
+    ]},
+    {id:"iot",  name:"Secure IoT/OT",    jp:"OT・IoT保護",     code:"IOT", color:"var(--z-iot)", slots:[
+      {id:"Device Segmentation",label:"Device Segment"},
+      {id:"Zero Trust Branch",label:"ZT Branch"},
+      {id:"Privileged Remote Access",label:"Privileged RA"}
+    ]},
+    {id:"b2b",  name:"Secure B2B",       jp:"B2B保護",        code:"B2B", color:"var(--z-b2b)", slots:[
+      {id:"B2B Exchange",label:"B2B Exchange"},
+      {id:"Partner ZTNA",label:"Partner ZTNA"}
+    ]},
+    {id:"ai",   name:"AI Security",      jp:"AI セキュリティ",  code:"AIS", color:"var(--z-ai)", slots:[
+      {id:"AI Visibility & Control",label:"AI Visibility"},
+      {id:"AI Protect",label:"AI Protect"},
+      {id:"AI Red Teaming",label:"AI Red Teaming"},
+      {id:"AI Runtime Guardrails",label:"Runtime Guardrails"},
+      {id:"AI Asset Management",label:"AI Asset Mgmt"},
+      {id:"AI-SPM",label:"AI-SPM"}
+    ]}
+  ],
+  cross:[
+    {label:"Cyber Threat Protection", jp:"サイバー脅威防御", color:"var(--c-tp)", ids:["ZIA Advanced Threat Protection","ZIA Cyber Threat Protection","ZIA Inline Inspection","Deception","AI Deception","Sandbox","Sandbox Advanced","Firewall Advanced","Zero Trust Firewall","ZIA Firewall","Microsegmentation","Advanced Decoys","Zscaler ITDR"]},
+    {label:"Data Protection",         jp:"データ保護",       color:"var(--c-dp)", ids:["ZIA DLP","Email DLP","Endpoint DLP","CASB","ZIA CASB (Inline)","ZIA GenAI App Control","DLP (全チャネル)"]},
+    {label:"SaaS Security",           jp:"SaaS セキュリティ",color:"var(--c-cs)", ids:["SaaS Security","SaaS Security (API CASB)","SSPM","SaaS Supply Chain Security"]},
+    {label:"Security Operations",     jp:"セキュリティ運用", color:"var(--c-cg)", ids:["Risk360","Asset Exposure Management","Unified Vulnerability Management","Data Fabric for Security","Zscaler Log Integration"]},
+    {label:"Resilience & DEX",        jp:"レジリエンス",     color:"var(--c-ir)", ids:["Zscaler Resilience","ZPA Private Service Edge","ZDX","ZDX Copilot","ZDX Advanced","ZDX Advanced Plus","ZDX Network Intelligence","ZDX Managed Monitoring"]},
+    {label:"AI Security & Governance", jp:"AI セキュリティ・ガバナンス", color:"var(--c-ai)", ids:["AI Visibility & Control","AI Protect","AI Red Teaming","AI Runtime Guardrails","AI Asset Management","AI-SPM","ZIA GenAI App Control","MCP Gateway","AI Deception"]}
+  ]
+};
+
+function normSol(s){
+  const map={
+    "ZPA (App Segmentation)":"ZPA",
+    "ZPA Privileged Remote Access":"Privileged Remote Access",
+    "Zero Trust Segmentation":"Microsegmentation"
+  };
+  return map[s]||s;
+}
+function solMatchesSlot(sol,slotId){
+  const n=normSol(sol);
+  return n===slotId||n.startsWith(slotId)||slotId.startsWith(n);
+}
+function solMatchesCross(sol,ids){
+  const n=normSol(sol);
+  return ids.some(id=>n===id||n.startsWith(id)||id.startsWith(n));
+}
+
+const ZTA = {
+  subject: [
+    {id:"employee",   label:"従業員"},
+    {id:"admin",      label:"管理者"},
+    {id:"contractor", label:"業務委託"},
+    {id:"nhi",        label:"NHI"},
+    {id:"pc",         label:"PC"},
+    {id:"mobile",     label:"スマホ"},
+    {id:"iot",        label:"IoT"},
+    {id:"browser",    label:"ブラウザ"},
+    {id:"pai",        label:"PAI"}
+  ],
+  pep: [
+    {id:"lan",      label:"LAN/VNET"},
+    {id:"wan",      label:"WAN"},
+    {id:"internet", label:"Internet"}
+  ],
+  resource: [
+    {id:"server",     label:"Server"},
+    {id:"workload-r", label:"ワークロード"},
+    {id:"saas",       label:"SaaS"},
+    {id:"ai",         label:"AI"}
+  ],
+  control: [
+    {id:"edr",       label:"EDR"},
+    {id:"sse",       label:"SSE"},
+    {id:"dspm",      label:"DSPM"},
+    {id:"itdr",      label:"ITDR"},
+    {id:"soc",       label:"SOC"},
+    {id:"ai-soc",    label:"AI SOC"},
+    {id:"aispm",     label:"AISPM"},
+    {id:"deception", label:"Deception"}
+  ]
+};
+
+const UC_ZTA = {
+  sa1:{sub:["employee", "pc"],pep:["internet"],res:["server"],ctl:["sse"]},
+  sa2:{sub:["employee", "pc", "mobile", "browser"],pep:["internet"],res:["server", "saas"],ctl:["sse", "edr"]},
+  sa3:{sub:["employee", "contractor", "pc"],pep:["internet"],res:["server"],ctl:["sse"]},
+  sa4:{sub:["admin", "pc"],pep:["internet"],res:["server", "workload-r"],ctl:["sse", "deception"]},
+  sa5:{sub:["employee", "contractor", "pc", "mobile", "browser"],pep:["internet"],res:["server", "saas"],ctl:["sse"]},
+  sa6:{sub:["employee", "pc", "iot"],pep:["lan", "wan"],res:["server", "workload-r"],ctl:["sse"]},
+  sa7:{sub:["employee", "pc", "browser"],pep:["internet"],res:["server"],ctl:["sse"]},
+  sa8:{sub:["iot"],pep:["wan"],res:["server", "saas"],ctl:["sse"]},
+  tp1:{sub:["employee", "pc"],pep:["internet", "lan"],res:["server", "workload-r"],ctl:["sse", "edr", "soc", "deception", "itdr"]},
+  tp2:{sub:["employee", "pc"],pep:["internet", "lan"],res:["server", "workload-r"],ctl:["sse", "edr", "soc", "ai-soc", "deception", "itdr"]},
+  tp3:{sub:["employee", "pc"],pep:["lan"],res:["server", "workload-r"],ctl:["soc", "deception"]},
+  tp4:{sub:[],pep:[],res:[],ctl:["soc", "ai-soc"]},
+  tp5:{sub:["employee", "pc", "browser"],pep:["internet"],res:["saas"],ctl:["sse"]},
+  tp6:{sub:["employee", "admin"],pep:[],res:[],ctl:["itdr", "soc", "deception"]},
+  tp7:{sub:[],pep:[],res:[],ctl:["soc", "ai-soc"]},
+  tp8:{sub:["employee", "admin"],pep:["lan", "internet"],res:["server", "workload-r"],ctl:["deception", "soc", "itdr"]},
+  dp1:{sub:["employee"],pep:["internet"],res:["server", "saas"],ctl:["sse", "dspm"]},
+  dp2:{sub:["employee", "contractor", "pc", "browser"],pep:["internet"],res:["saas"],ctl:["sse"]},
+  dp3:{sub:[],pep:[],res:["saas", "workload-r"],ctl:["dspm"]},
+  cs1:{sub:["employee"],pep:["internet"],res:["saas"],ctl:["sse"]},
+  cs2:{sub:[],pep:[],res:["saas"],ctl:["sse"]},
+  cs3:{sub:[],pep:["lan"],res:["workload-r"],ctl:["dspm"]},
+  dx1:{sub:["employee", "pc"],pep:["internet"],res:["saas", "server"],ctl:["sse"]},
+  dx2:{sub:["employee"],pep:["internet"],res:["saas"],ctl:["sse"]},
+  dx3:{sub:[],pep:["internet"],res:[],ctl:["sse"]},
+  ai1:{sub:["employee"],pep:["internet"],res:["saas", "ai"],ctl:["sse", "aispm"]},
+  ai2:{sub:["admin", "nhi"],pep:["lan"],res:["ai", "workload-r"],ctl:["aispm", "ai-soc"]},
+  ai3:{sub:["nhi"],pep:[],res:["ai"],ctl:["aispm"]},
+  ai4:{sub:["nhi", "pai"],pep:["internet"],res:["ai", "saas"],ctl:["aispm", "ai-soc"]},
+  ot1:{sub:["iot"],pep:["lan", "wan"],res:["workload-r"],ctl:["soc", "sse"]},
+  ot2:{sub:["iot"],pep:["lan"],res:["workload-r"],ctl:["sse"]},
+  ot3:{sub:["contractor", "pc"],pep:["internet", "wan"],res:["workload-r"],ctl:["sse"]},
+  sc1:{sub:["contractor", "pc", "browser"],pep:["internet"],res:["server", "saas"],ctl:["sse", "deception"]},
+  sc2:{sub:["employee"],pep:["internet"],res:["server", "saas", "workload-r"],ctl:["sse", "soc"]},
+  sc3:{sub:["contractor", "employee"],pep:["internet"],res:["server"],ctl:["sse"]},
+  ir1:{sub:[],pep:["lan", "wan"],res:["server"],ctl:["sse"]},
+  ir2:{sub:[],pep:["internet"],res:[],ctl:["sse"]},
+  ap1:{sub:[],pep:[],res:[],ctl:["soc"]},
+  ap2:{sub:[],pep:[],res:["saas", "workload-r"],ctl:["aispm", "dspm"]},
+  ap3:{sub:[],pep:[],res:[],ctl:["soc", "ai-soc"]},
+  ap4:{sub:[],pep:[],res:[],ctl:["soc"]},
+  cg1:{sub:[],pep:[],res:[],ctl:["soc"]},
+  cg2:{sub:["employee"],pep:["internet"],res:["server", "saas"],ctl:["sse", "dspm"]},
+  cg3:{sub:[],pep:[],res:[],ctl:["sse"]},
+  cg4:{sub:["employee", "contractor", "pc", "browser"],pep:["internet"],res:["server"],ctl:["sse", "dspm", "soc"]},
+  gr1:{sub:["employee"],pep:["internet", "wan"],res:[],ctl:["sse"]},
+  gr2:{sub:["employee"],pep:["internet"],res:["saas"],ctl:["sse"]},
+  gr3:{sub:["employee"],pep:["internet", "wan"],res:["server", "saas"],ctl:["sse"]},
+  nw1:{sub:[],pep:["internet"],res:["saas"],ctl:["sse"]},
+  nw2:{sub:[],pep:["internet"],res:[],ctl:["sse"]},
+};
+
+/* ===== Industry Verticals ===== */
+const VERTICALS = {
+  gen:   {n:"全業種共通", short:"全業種",   color:"#6B7A95"},
+  mfg:   {n:"製造業",     short:"製造",     color:"#5B4B9E"},
+  fin:   {n:"金融",       short:"金融",     color:"#1853CC"},
+  gov:   {n:"官公庁・自治体", short:"官公庁", color:"#4A5B77"},
+  med:   {n:"医療・ヘルスケア", short:"医療", color:"#A0517E"},
+  ret:   {n:"小売・流通",  short:"小売",     color:"#C88A2A"},
+  logi:  {n:"物流・運輸",  short:"物流",     color:"#3D8888"},
+  infra: {n:"重要インフラ", short:"インフラ", color:"#C04A4A"},
+  edu:   {n:"教育・研究",  short:"教育",     color:"#7BA05B"},
+  srv:   {n:"サービス業",  short:"サービス", color:"#7A4FB5"}
+};
+
+/* ===== Regulations / Compliance frameworks ===== */
+const REGS = {
+  appi:  {n:"個情法",        full:"個人情報保護法（APPI）",      scope:"全業種", region:"JP"},
+  fisc:  {n:"FISC",          full:"FISC安全対策基準",            scope:"金融機関", region:"JP"},
+  pci:   {n:"PCI-DSS",       full:"PCI Data Security Standard v4", scope:"カード決済", region:"Global"},
+  econs: {n:"経済安保",      full:"経済安全保障推進法",          scope:"基幹インフラ・特定重要技術", region:"JP"},
+  scs:   {n:"SCS★3/4",      full:"サプライチェーン認定制度",    scope:"取引先要件", region:"JP"},
+  govjp: {n:"政府統一基準",  full:"政府機関等のサイバーセキュリティ統一基準", scope:"官公庁", region:"JP"},
+  gdpr:  {n:"GDPR",          full:"EU一般データ保護規則",        scope:"EU市場", region:"EU"},
+  nis2:  {n:"NIS2",          full:"EU NIS2 指令",                scope:"EU重要インフラ", region:"EU"},
+  dora:  {n:"DORA",          full:"EU Digital Operational Resilience Act", scope:"EU金融", region:"EU"},
+  iso:   {n:"ISO 27001",     full:"ISMS認証",                    scope:"汎用", region:"Global"},
+  csf:   {n:"NIST CSF",      full:"NIST Cybersecurity Framework", scope:"汎用", region:"Global"}
+};
+
+/* ===== Iconography (Lucide-style line icons) ===== */
+const CAT_ICONS = {
+  sa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14.5" r="3.5"/><path d="M11.5 12L17 6.5M14 4l4-1 1 4-4 1z"/></svg>',
+  tp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg>',
+  dp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2"/></svg>',
+  cs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 0-9c-.4 0-.8.05-1.2.15A6 6 0 0 0 5 11.5a4 4 0 0 0 1 7.5h11.5z"/><path d="M9 14h6"/></svg>',
+  dx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-7 4 14 3-9 2 4h3"/></svg>',
+  ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4L18 8.5l-4.5 1.5L12 14l-1.5-4L6 8.5l4.5-1.5L12 3z"/><path d="M19 14l.5 1.5 1.5.5-1.5.5L19 18l-.5-1.5L17 16l1.5-.5z"/><path d="M5 17l.5 1.5 1.5.5-1.5.5L5 21l-.5-1.5L3 19l1.5-.5z"/></svg>',
+  ot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V8l8-4v17"/><path d="M3 21h18"/><circle cx="9" cy="17" r=".7"/><circle cx="14" cy="17" r=".7"/></svg>',
+  sc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7L11.5 7"/><path d="M14 10.5a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7L12.5 17"/></svg>',
+  ir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>',
+  ap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3"/><path d="M9 12l2 2 4-4M9 17h4"/></svg>',
+  gr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 4 9 14 14 0 0 1-4 9 14 14 0 0 1-4-9 14 14 0 0 1 4-9z"/></svg>',
+  nw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><circle cx="7" cy="7" r=".7"/><circle cx="7" cy="17" r=".7"/><path d="M11 7h7M11 17h7"/></svg>'
+};
+
+const VERT_ICONS = {
+  gen:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4-9 4-9-4 9-4z"/><path d="M3 11l9 4 9-4M3 16l9 4 9-4"/></svg>',
+  mfg:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V8l8-4v17"/><path d="M3 21h18"/></svg>',
+  fin:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3v4M7 10v8M11 10v8M17 10v8M13 10v8"/></svg>',
+  gov:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V11l7-4 7 4v10"/><path d="M9 21v-7M15 21v-7M12 11v-2"/></svg>',
+  med:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-4 4 8 2-4h6"/></svg>',
+  ret:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2l3 12h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>',
+  logi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="11" height="10" rx="1"/><path d="M13 11h4l3 4v2h-3"/><circle cx="6" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>',
+  infra:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
+  edu:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></svg>',
+  srv:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>'
+};
+
+const REG_ICONS = {
+  appi:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3"/><path d="M5 21v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1"/><path d="M16 18l1.5 1.5 3-3"/></svg>',
+  fisc:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3v4"/><path d="M7 10v8M11 10v8M17 10v8M13 10v8"/></svg>',
+  pci:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20M5 16h3M11 16h2"/></svg>',
+  econs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><circle cx="12" cy="11" r="3"/><path d="M3 11h6M15 11h6"/></svg>',
+  scs:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 6L21 9.5l-5 4 1.5 6.5L12 17l-5.5 3 1.5-6.5-5-4 6.5-.5L12 3z"/></svg>',
+  govjp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V11l7-4 7 4v10"/><path d="M9 21v-7M15 21v-7"/></svg>',
+  gdpr:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="5" r=".8"/><circle cx="19" cy="12" r=".8"/><circle cx="12" cy="19" r=".8"/><circle cx="5" cy="12" r=".8"/><circle cx="17" cy="7" r=".8"/><circle cx="17" cy="17" r=".8"/><circle cx="7" cy="17" r=".8"/><circle cx="7" cy="7" r=".8"/></svg>',
+  nis2:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  dora:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><path d="M8 13h8M9 16h6"/><circle cx="12" cy="9" r="1.5"/></svg>',
+  iso:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h6M9 11h6"/><path d="M14 16l1.5 1.5 3-3"/></svg>',
+  csf:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
+};
+
+const ECO_ICONS = {
+  epp:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 16v5"/><path d="M9 9l2 2 4-4"/></svg>',
+  idp:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M14 9h5M14 13h5M5.5 17c.5-2 2-3 3.5-3s3 1 3.5 3"/></svg>',
+  pam:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14.5" r="3.5"/><path d="M11.5 12L17 6.5M14 4l4-1 1 4-4 1z"/></svg>',
+  siem:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V8M9 20v-7M15 20V11M21 20V4"/><path d="M3 20h18"/></svg>',
+  soar:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>',
+  xdr:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  ndr:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/></svg>',
+  uem:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
+  ti:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  email_sec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M9 14l2 2 4-4"/></svg>',
+  ot_sec:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V8l8-4v17"/><path d="M3 21h18"/><path d="M9 16l1 1 2-2"/></svg>',
+  itsm:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 6v12"/></svg>',
+  apm:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M9 4h6"/></svg>',
+  grc:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M5 8L3 13c0 1.5 1 2 2 2s2-.5 2-2L5 8zM19 8l-2 5c0 1.5 1 2 2 2s2-.5 2-2l-2-5z"/><path d="M5 8h14"/></svg>',
+  tprm:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7L11.5 7"/><path d="M14 10.5a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7L12.5 17"/></svg>',
+  cspm_ext:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18a4.5 4.5 0 0 0 0-9c-.4 0-.8.05-1.2.15A6 6 0 0 0 5 11.5a4 4 0 0 0 1 7.5h11.5z"/><path d="M9 14l2 2 4-4"/></svg>',
+  vm_ext:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6V4a4 4 0 0 1 8 0v2M5 11a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0z"/><path d="M12 11v6M9 13l-3-1M9 17l-3 1M15 13l3-1M15 17l3 1"/></svg>',
+  dr_backup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 13h4"/></svg>',
+  dlp_ext:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  sdwan_ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M8 6h8M8 18h8M6 8v8M18 8v8"/></svg>'
+};
+
+/* ===== UC → Verticals mapping ===== */
+const UC_VERTICAL = {
+  sa1:["gen"], sa2:["gen"], sa3:["fin","mfg","srv"], sa4:["gen"],
+  sa5:["srv","edu","med"], sa6:["mfg","ret","med","gov"], sa7:["fin","gov","mfg"], sa8:["mfg","logi","infra"],
+  tp1:["gen"], tp2:["gov","fin","infra","mfg"], tp3:["gen"], tp4:["gen"],
+  tp5:["gen"], tp6:["gen"], tp7:["gen"], tp8:["fin","gov","infra"],
+  dp1:["gen"], dp2:["srv","edu","med"], dp3:["gen"],
+  cs1:["gen"], cs2:["gen"], cs3:["mfg","fin","srv"],
+  dx1:["gen"], dx2:["gen"], dx3:["mfg","fin","srv"],
+  ai1:["gen"], ai2:["gen"], ai3:["gen"], ai4:["gen"],
+  ot1:["mfg","infra"], ot2:["mfg","logi","infra"], ot3:["mfg","infra"],
+  sc1:["gen"], sc2:["gen"], sc3:["mfg","fin","logi"],
+  ir1:["fin","med","infra"], ir2:["fin","med","infra"],
+  ap1:["gen"], ap2:["gen"], ap3:["gen"], ap4:["gen"],
+  cg1:["gen"], cg2:["fin","med","ret"], cg3:["fin","med","gov"], cg4:["mfg","infra"],
+  gr1:["mfg","srv","ret"], gr2:["mfg","srv","ret"], gr3:["mfg","srv","ret"],
+  nw1:["fin","gov"], nw2:["fin"]
+};
+
+/* ===== UC → Regulations mapping ===== */
+const UC_REGS = {
+  sa1:["fisc","appi","govjp","iso"], sa2:["appi","iso"], sa3:["appi"], sa4:["pci","fisc","scs","govjp"],
+  sa5:["appi"], sa6:["econs","scs"], sa7:["fisc","govjp","scs"], sa8:["econs","scs"],
+  tp1:["appi","scs","csf"], tp2:["econs","govjp","scs","csf"], tp3:["appi","scs","csf"], tp4:["csf","iso"],
+  tp5:["appi"], tp6:["appi","csf"], tp7:["csf"], tp8:["econs","csf"],
+  dp1:["appi","pci","gdpr"], dp2:["appi","pci"], dp3:["appi","gdpr","scs"],
+  cs1:["appi","scs"], cs2:["pci","fisc","scs"], cs3:["appi","scs"],
+  dx1:[], dx2:[], dx3:[],
+  ai1:["appi","econs"], ai2:["econs","scs"], ai3:["econs","iso"], ai4:["appi","econs"],
+  ot1:["econs","nis2","scs"], ot2:["econs","scs"], ot3:["econs","scs"],
+  sc1:["scs","appi"], sc2:["scs","econs","csf"], sc3:["scs"],
+  ir1:["fisc","dora","iso"], ir2:["fisc","dora"],
+  ap1:["csf","iso","scs"], ap2:["scs","iso"], ap3:["csf","iso"], ap4:["csf","scs"],
+  cg1:["csf","iso","govjp"], cg2:["pci","gdpr","fisc","appi"], cg3:["appi","gdpr","govjp"], cg4:["scs","econs"],
+  gr1:[], gr2:[], gr3:["gdpr"],
+  nw1:["fisc","govjp"], nw2:["fisc"]
+};
+
+function getUcVerticals(id){ return UC_VERTICAL[id] || ["gen"]; }
+function getUcRegs(id){ return UC_REGS[id] || []; }
+
+const ZT_PILLARS = [
+{id:"I",short:"ID",name:"Identity"},
+{id:"D",short:"DV",name:"Devices"},
+{id:"N",short:"NW",name:"Networks"},
+{id:"A",short:"AW",name:"Apps & Workloads"},
+{id:"DA",short:"DA",name:"Data"}
+];
+
+const I18N = {
+  visibleCount:n=>`${n} 件`,
+  placeholder:'課題・ソリューション名で検索 (例: ランサムウェア, ZPA, AI)',
+  challenge:'お客様の声',capabilities:'関連する Zscaler ケーパビリティ',
+  ztPillars:'ゼロトラスト・ピラー',ztPillarsJp:'CISA ZTMM v2',
+  eco:'エコシステム連携', ecoJp:'外部統合先',
+  all:'すべて',
+  viewCard:'Catalog',viewMatrix:'Matrix',viewCoverage:'Coverage',viewZTA:'ZTA Map',
+  emptyTitle:'該当するユースケースが見つかりません',
+  emptyHint:'検索キーワードを変えるか、カテゴリフィルタをリセットしてみてください。',
+  heroEyebrow:'Use Case Explorer · 公開ツール',
+  heroKicker:'Reverse-lookup, by use case.',
+  heroTitleHTML:'機能カタログではなく、<br><em>課題</em>から逆引きする。',
+  heroLede:'Compass は、Zscaler のケーパビリティをユースケース起点で逆引きするための公開ツール。機能を並べるのではなく、お客様が直面している課題から「どの設計思想で解けるか」を見つけ出すための地図として設計しました。',
+  lblUC:'Use cases',lblCat:'Categories',lblZT:'ZT pillars',lblEco:'Eco integrations',
+  filterLabel:'Filter & Search · 絞り込み',
+  drawerFoot:'具体的な構成・価格・契約条件については、Zscaler 認定パートナー様または Zscaler Japan 営業担当までお問い合わせください。本ツールは情報提供を目的とし、特定のソリューション選定を保証するものではありません。',
+  footAboutH:'About <em>Compass</em>',
+  footAbout:'Compass は、Zscaler のケーパビリティをユースケース起点で逆引きする公開ツール。お客様・パートナー様の双方が「Zscaler の全体像」を俯瞰できる場所を提供することを目的としています。',
+  disclaimerHTML:'<strong>Disclaimer:</strong> 本ツールは Zscaler のソリューション理解を促進する情報提供サイトであり、特定の製品購入や契約を勧誘するものではありません。具体的な提案・見積もり・PoC については、お取引先のパートナー様または Zscaler Japan 営業までご連絡ください。掲載内容は v0.12 時点の主要ユースケースに基づく整理であり、随時更新されます。',
+  caps:'capabilities',
+  selAdd:'+ 選択に追加', selRemove:'✓ 選択中（解除）',
+  selectFirst:'ユースケースを選択してください',
+  selectFirstHint:'カタログ左の「+」ボタンで関心のあるユースケースを選ぶと、Zscaler プラットフォーム上のどの領域がカバーされるかを可視化できます。',
+  selectFirstZTA:'ユースケースを選択してください',
+  selectFirstZTAHint:'カタログの「+」ボタンで関心のあるユースケースを選ぶと、NIST SP 800-207 ベースの ZTA 構造上で Zscaler のスコープが点灯します。',
+  fabSelected:'Selected', fabCaps:'Capabilities', fabCoverage:'Coverage',
+  fabViewCov:'Coverage →', fabClear:'Clear'
+};
+
+const state = {view:'grid',category:'all',vertical:'all',regulation:'all',filterExpanded:false,query:'',selected:new Set(),theme:'paper'};
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+
+const ALL_UCS = C.flatMap(cat => cat.uc.map(u => ({...u, cn:cat.id, cnName:cat.n, cnIc:cat.ic, cnColor:cat.c})));
+
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function renderChips(){
+  const t = I18N;
+  const counts = ALL_UCS.reduce((a,u)=>{a[u.cn]=(a[u.cn]||0)+1;return a},{});
+  const items = [
+    {id:'all',name:t.all,color:'var(--ink-3)',count:ALL_UCS.length},
+    ...C.map(c=>({id:c.id,name:c.n, color:c.c, count:counts[c.id]||0}))
+  ];
+  $('#categoryChips').innerHTML = items.map(c=>{
+    const ic = CAT_ICONS[c.id];
+    const lead = ic ? `<span class="chip-icon" aria-hidden="true">${ic}</span>` : `<span class="chip-dot"></span>`;
+    return `
+    <button class="chip ${state.category===c.id?'active':''}" data-cat="${c.id}" style="--cat-color:${c.color}" aria-pressed="${state.category===c.id}">
+      ${lead}${escapeHTML(c.name)}<span class="count">${c.count}</span>
+    </button>`;
+  }).join('');
+  $$('#categoryChips button').forEach(b=>b.addEventListener('click',()=>{state.category=b.dataset.cat;renderChips();renderUC()}));
+  renderVerticalChips();
+  renderRegChips();
+}
+
+function renderVerticalChips(){
+  const el = $('#verticalChips'); if(!el) return;
+  // Count UCs per vertical (UCs tagged with that vertical, excluding 'gen' counts for non-gen filters)
+  const vCounts = {};
+  Object.keys(VERTICALS).forEach(v => vCounts[v] = 0);
+  ALL_UCS.forEach(u => getUcVerticals(u.id).forEach(v => { if(vCounts[v]!==undefined) vCounts[v]++; }));
+  const items = [
+    {id:'all', name:'すべて', color:'var(--ink-3)', count:ALL_UCS.length},
+    ...Object.entries(VERTICALS).map(([id, v])=>({id, name:v.n, color:v.color, count:vCounts[id]||0}))
+  ];
+  el.innerHTML = items.map(c=>{
+    const ic = VERT_ICONS[c.id];
+    const lead = ic ? `<span class="chip-icon" aria-hidden="true">${ic}</span>` : `<span class="chip-dot"></span>`;
+    return `
+    <button class="chip ${state.vertical===c.id?'active':''}" data-vert="${c.id}" style="--cat-color:${c.color}" aria-pressed="${state.vertical===c.id}">
+      ${lead}${escapeHTML(c.name)}<span class="count">${c.count}</span>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.vertical=b.dataset.vert;renderChips();renderUC()}));
+}
+
+function renderRegChips(){
+  const el = $('#regulationChips'); if(!el) return;
+  const rCounts = {};
+  Object.keys(REGS).forEach(r => rCounts[r] = 0);
+  ALL_UCS.forEach(u => getUcRegs(u.id).forEach(r => { if(rCounts[r]!==undefined) rCounts[r]++; }));
+  const items = [
+    {id:'all', name:'すべて', count:ALL_UCS.length, region:''},
+    ...Object.entries(REGS).map(([id, r])=>({id, name:r.n, count:rCounts[id]||0, region:r.region}))
+  ];
+  el.innerHTML = items.map(c=>{
+    const ic = REG_ICONS[c.id];
+    const lead = c.region
+      ? `<span class="reg-chip-region">${escapeHTML(c.region)}</span>${ic ? `<span class="chip-icon" aria-hidden="true">${ic}</span>` : ''}`
+      : `<span class="chip-dot"></span>`;
+    return `
+    <button class="chip reg-chip ${state.regulation===c.id?'active':''}" data-reg="${c.id}" aria-pressed="${state.regulation===c.id}">
+      ${lead}${escapeHTML(c.name)}<span class="count">${c.count}</span>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.regulation=b.dataset.reg;renderChips();renderUC()}));
+}
+
+function toggleFilterDetail(){
+  state.filterExpanded = !state.filterExpanded;
+  const detail = $('#filterDetail');
+  const toggle = $('#filterToggle');
+  if(detail){ detail.hidden = !state.filterExpanded; }
+  if(toggle){
+    toggle.setAttribute('aria-expanded', String(state.filterExpanded));
+    toggle.classList.toggle('on', state.filterExpanded);
+  }
+}
+
+function filtered(){
+  const q = state.query.trim().toLowerCase();
+  return ALL_UCS.filter(u=>{
+    if(state.category!=='all' && u.cn!==state.category) return false;
+    if(state.vertical!=='all'){
+      const vs = getUcVerticals(u.id);
+      // include UCs explicitly tagged for this vertical OR cross-industry baselines (gen)
+      if(!vs.includes(state.vertical) && !(state.vertical!=='gen' && vs.includes('gen'))) return false;
+    }
+    if(state.regulation!=='all'){
+      const rs = getUcRegs(u.id);
+      if(!rs.includes(state.regulation)) return false;
+    }
+    if(!q) return true;
+    const verticalNames = getUcVerticals(u.id).map(v => VERTICALS[v]?.n || '').join(' ');
+    const regNames = getUcRegs(u.id).map(r => `${REGS[r]?.n||''} ${REGS[r]?.full||''}`).join(' ');
+    const hay = [u.t, u.v||'', verticalNames, regNames, ...(u.s||[])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function updateVisibleCount(n){
+  const t = I18N;
+  const tag = $('#visibleCount');
+  if(tag){
+    tag.innerHTML = `<span class="dot"></span>${t.visibleCount(n)}`;
+  }
+}
+
+function renderUC(){
+  const t = I18N;
+  const list = filtered();
+  updateVisibleCount(list.length);
+  $('#emptyState').hidden = !(list.length===0 && state.view==='grid');
+
+  // Filter section is only relevant on the Catalog view
+  const filterSection = $('#filterSection');
+  if(filterSection) filterSection.hidden = state.view !== 'grid';
+
+  const grid = $('#ucGrid');
+  const mat = $('#ucMatrix');
+  const cov = $('#ucCoverage');
+  const zta = $('#ucZTA');
+
+  grid.hidden = state.view !== 'grid';
+  mat.hidden = state.view !== 'matrix';
+  cov.hidden = state.view !== 'coverage';
+  zta.hidden = state.view !== 'zta';
+
+  if(state.view==='grid'){
+    if(list.length===0){grid.innerHTML='';return}
+    grid.innerHTML = list.map(u=>{
+      const ztOn = ZTMM_MAP[u.id]||[];
+      const pills = ZT_PILLARS.map(p=>`<span class="zt-pillar ${ztOn.includes(p.id)?'on':''}" title="${p.name}">${p.short}</span>`).join('');
+      const caps = u.s||[];
+      const catLabel = u.cnName;
+      const isSel = state.selected.has(u.id);
+      return `
+        <div class="uc-card ${isSel?'is-selected':''}" data-id="${u.id}" style="--cat-color:${u.cnColor}" role="button" tabindex="0">
+          <button class="sel-toggle ${isSel?'on':''}" data-sel="${u.id}" aria-pressed="${isSel}" aria-label="${isSel?'選択を解除':'選択に追加'}" title="${isSel?'クリックで選択解除':'クリックで選択に追加'}">${isSel?"&#10003;":"&#43;"}</button>
+          <div class="uc-card-cat">
+            <span class="uc-card-cat-name">${CAT_ICONS[u.cn] ? `<span class="uc-card-cat-icon" aria-hidden="true">${CAT_ICONS[u.cn]}</span>` : ''}${escapeHTML(catLabel)}</span>
+            <span class="uc-card-num">${u.id.toUpperCase()}</span>
+          </div>
+          <h3 class="uc-card-title">${escapeHTML(u.t)}</h3>
+          <p class="uc-card-voice">${escapeHTML(u.v||'')}</p>
+          <div class="uc-card-tags">
+            ${caps.slice(0,4).map(s=>`<span class="cap-tag">${escapeHTML(s)}</span>`).join('')}
+            ${caps.length>4 ? `<span class="cap-tag" style="opacity:.7">+${caps.length-4}</span>` : ''}
+          </div>
+          <div class="uc-card-foot">
+            <span>${caps.length} ${t.caps}</span>
+            <span class="zt-pillars">${pills}</span>
+          </div>
+        </div>`;
+    }).join('');
+    grid.querySelectorAll('.uc-card').forEach(c=>{
+      c.addEventListener('click',()=>openDrawer(c.dataset.id));
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDrawer(c.dataset.id);}});
+    });
+    grid.querySelectorAll('.sel-toggle').forEach(b=>b.addEventListener('click',e=>toggleSelect(b.dataset.sel,e)));
+  } else if(state.view==='matrix'){
+    renderMatrix(list);
+  } else if(state.view==='coverage'){
+    renderCoverage();
+  } else if(state.view==='zta'){
+    renderZTAView();
+  }
+}
+
+function renderMatrix(list){
+  const t = I18N;
+  $('#ucMatrix').innerHTML = `
+    <table class="matrix-table">
+      <thead><tr>
+        <th>Use case</th>
+        ${ZT_PILLARS.map(p=>`<th>${p.name}</th>`).join('')}
+        <th>${t.caps}</th>
+      </tr></thead>
+      <tbody>
+        ${list.map(u=>{
+          const ztOn = ZTMM_MAP[u.id]||[];
+          return `
+            <tr data-id="${u.id}">
+              <th><span class="matrix-cat-tag" style="background:${u.cnColor}">${u.cnIc}</span>${escapeHTML(u.t)}</th>
+              ${ZT_PILLARS.map(p=>`<td>${ztOn.includes(p.id)?`<span class="matrix-mark" style="background:${u.cnColor}"></span>`:''}</td>`).join('')}
+              <td><span class="matrix-cap-num">${(u.s||[]).length}</span></td>
+            </tr>`;
+        }).join('')}
+      </tbody>
+    </table>`;
+  $('#ucMatrix').querySelectorAll('tr[data-id]').forEach(tr=>tr.addEventListener('click',()=>openDrawer(tr.dataset.id)));
+}
+
+function openDrawer(id){
+  const u = ALL_UCS.find(x=>x.id===id); if(!u) return;
+  const t = I18N;
+  const ztOn = ZTMM_MAP[u.id]||[];
+  const catLabel = u.cnName;
+  $('#drawer').style.setProperty('--cat-color', u.cnColor);
+  const catIcon = CAT_ICONS[u.cn] || '';
+  $('#drawerCat').innerHTML = `${catIcon ? `<span class="drawer-cat-icon" aria-hidden="true">${catIcon}</span>` : ''}<span>${escapeHTML(catLabel)}</span>`;
+  $('#drawerTitle').textContent = u.t;
+  const isSelDrawer = state.selected.has(u.id);
+
+  const dHead = (num, title, jp) => `
+    <div class="d-section-head">
+      <span class="d-section-num">${num}</span>
+      <span class="d-section-title">${title}</span>
+      ${jp ? `<span class="d-section-jp">${jp}</span>` : ''}
+    </div>`;
+
+  $('#drawerBody').innerHTML = `
+    <div style="margin-bottom:32px;">
+      <button class="btn ${isSelDrawer?'accent':''}" id="drawerSelBtn" data-id="${u.id}">${isSelDrawer ? t.selRemove : t.selAdd}</button>
+    </div>
+    <div class="d-section">
+      ${dHead('01', t.challenge, '')}
+      <div class="voice-quote">${escapeHTML(u.v||'')}</div>
+    </div>
+    <div class="d-section">
+      ${dHead('02', t.capabilities, `${(u.s||[]).length} items`)}
+      <div class="cap-list">${(u.s||[]).map(s=>`<div class="cap-item">${escapeHTML(s)}</div>`).join('')}</div>
+    </div>
+    <div class="d-section">
+      ${dHead('03', t.ztPillars, t.ztPillarsJp)}
+      <div class="zt-grid">
+        ${ZT_PILLARS.map(p=>`<div class="zt-cell ${ztOn.includes(p.id)?'on':''}"><div class="zt-cell-label">${p.short}</div><div class="zt-cell-name">${p.name}</div></div>`).join('')}
+      </div>
+    </div>
+    ${(()=>{
+      const verts = getUcVerticals(u.id);
+      if(!verts || verts.length===0) return '';
+      return `
+    <div class="d-section">
+      ${dHead('04', '業種マッピング', 'Industry Verticals')}
+      <div class="vert-grid">
+        ${verts.map(v=>{const vo=VERTICALS[v]; if(!vo)return''; const ic=VERT_ICONS[v]; return `<div class="vert-chip" style="--vert-color:${vo.color}">${ic ? `<span class="vert-icon" aria-hidden="true">${ic}</span>` : '<span class="vert-dot"></span>'}<span class="vert-name">${escapeHTML(vo.n)}</span></div>`}).join('')}
+      </div>
+    </div>`;
+    })()}
+    ${(()=>{
+      const regs = getUcRegs(u.id);
+      if(!regs || regs.length===0) return '';
+      return `
+    <div class="d-section">
+      ${dHead('05', 'コンプライアンス', 'Compliance Frameworks')}
+      <div class="reg-list">
+        ${regs.map(r=>{const ro=REGS[r]; if(!ro)return''; const ic=REG_ICONS[r]; return `<div class="reg-item">${ic ? `<span class="reg-item-icon" aria-hidden="true">${ic}</span>` : ''}<div class="reg-item-body"><div class="reg-head"><span class="reg-tag">${escapeHTML(ro.n)}</span><span class="reg-region">${escapeHTML(ro.region)}</span></div><div class="reg-full">${escapeHTML(ro.full)}</div><div class="reg-scope">対象: ${escapeHTML(ro.scope)}</div></div></div>`}).join('')}
+      </div>
+    </div>`;
+    })()}
+    ${u.eco && u.eco.length>0 ? `
+    <div class="d-section">
+      ${dHead('06', t.eco, t.ecoJp)}
+      <div class="eco-list">
+        ${u.eco.map(e=>{const eo=ECO[e]; if(!eo)return''; const ic=ECO_ICONS[e]; return `<div class="eco-item">${ic ? `<span class="eco-item-icon" aria-hidden="true">${ic}</span>` : ''}<div class="eco-item-body"><div class="eco-name">${escapeHTML(eo.n)}</div><div class="eco-role">${escapeHTML(eo.r)}</div><div class="eco-integration">${escapeHTML(eo.i)}</div></div></div>`}).join('')}
+      </div>
+    </div>` : ''}
+  `;
+  const dsb = document.getElementById('drawerSelBtn');
+  if(dsb){dsb.addEventListener('click',e=>{toggleSelect(dsb.dataset.id, e); closeDrawer();});}
+  $('#drawer').classList.add('open');
+  $('#drawer').setAttribute('aria-hidden','false');
+  $('#drawerBackdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeDrawer(){
+  $('#drawer').classList.remove('open');
+  $('#drawer').setAttribute('aria-hidden','true');
+  $('#drawerBackdrop').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function applyLang(){
+  const t = I18N;
+  $('#searchInput').placeholder = t.placeholder;
+  $('#heroEyebrow').textContent = t.heroEyebrow;
+  $('#heroKicker').textContent = t.heroKicker;
+  $('#heroTitle').innerHTML = t.heroTitleHTML;
+  $('#heroLede').textContent = t.heroLede;
+  $('#lblUC').textContent = t.lblUC;
+  $('#lblCat').textContent = t.lblCat;
+  $('#lblZT').textContent = t.lblZT;
+  $('#lblEco').textContent = t.lblEco;
+  $('#filterLabel').textContent = t.filterLabel;
+  $('#drawerFoot').textContent = t.drawerFoot;
+  $('#lblFootAboutH').innerHTML = t.footAboutH;
+  $('#lblFootAbout').textContent = t.footAbout;
+  $('#lblViewCard').textContent = t.viewCard;
+  $('#lblViewMatrix').textContent = t.viewMatrix;
+  $('#lblViewCoverage').textContent = t.viewCoverage;
+  $('#lblViewZTA').textContent = t.viewZTA;
+  $('#lblEmptyTitle').textContent = t.emptyTitle;
+  $('#lblEmptyHint').textContent = t.emptyHint;
+  $('#footDisclaimer').innerHTML = t.disclaimerHTML;
+  // FAB labels
+  $$('.fab-stat-label')[0] && ($$('.fab-stat-label')[0].textContent = t.fabSelected);
+  $$('.fab-stat-label')[1] && ($$('.fab-stat-label')[1].textContent = t.fabCaps);
+  $$('.fab-stat-label')[2] && ($$('.fab-stat-label')[2].textContent = t.fabCoverage);
+  const fc = document.getElementById('fabViewCov'); if(fc) fc.textContent = t.fabViewCov;
+  const fcl = document.getElementById('fabClear'); if(fcl) fcl.textContent = t.fabClear;
+}
+
+/* ===== Selection / Coverage ===== */
+function toggleSelect(id, ev){
+  if(ev){ev.stopPropagation();}
+  if(state.selected.has(id)){state.selected.delete(id);}
+  else{state.selected.add(id);}
+  renderUC();
+  updateFAB();
+}
+
+function clearSelection(){
+  state.selected.clear();
+  renderUC();
+  updateFAB();
+}
+
+function selectedSolutions(){
+  const sols = new Set();
+  state.selected.forEach(id => {
+    const u = ALL_UCS.find(x=>x.id===id);
+    if(u) (u.s||[]).forEach(s => sols.add(normSol(s)));
+  });
+  return [...sols];
+}
+
+function computeCoverage(){
+  const sols = selectedSolutions();
+  const ucIds = [...state.selected];
+  const ucObjs = ucIds.map(id => ALL_UCS.find(x=>x.id===id)).filter(Boolean);
+  let totalSlots = 0, activeSlots = 0;
+  const zoneStats = ARCH.zones.map(z => {
+    const slotStates = z.slots.map(slot => {
+      let ucCount = 0;
+      ucObjs.forEach(u => {
+        if((u.s||[]).some(s => solMatchesSlot(normSol(s), slot.id))) ucCount++;
+      });
+      return {...slot, on: ucCount>0, count: ucCount};
+    });
+    totalSlots += z.slots.length;
+    const zoneActive = slotStates.filter(s=>s.on).length;
+    activeSlots += zoneActive;
+    return {...z, slotStates, activeCount: zoneActive};
+  });
+  const crossStats = ARCH.cross.map(c => {
+    let ucCount = 0;
+    ucObjs.forEach(u => {
+      if((u.s||[]).some(s => solMatchesCross(normSol(s), c.ids))) ucCount++;
+    });
+    return {...c, on: ucCount>0, count: ucCount};
+  });
+  const totalCross = ARCH.cross.length;
+  const activeCross = crossStats.filter(c=>c.on).length;
+  const overallTotal = totalSlots + totalCross;
+  const overallActive = activeSlots + activeCross;
+  const pct = overallTotal ? Math.round((overallActive/overallTotal)*100) : 0;
+  return {sols, totalSlots, activeSlots, totalCross, activeCross, overallTotal, overallActive, pct, zoneStats, crossStats};
+}
+
+function updateFAB(){
+  const fab = document.getElementById('fabBar');
+  const n = state.selected.size;
+  if(n===0){fab.classList.remove('open');return;}
+  fab.classList.add('open');
+  const cov = computeCoverage();
+  document.getElementById('fabSelCount').textContent = n;
+  document.getElementById('fabSolCount').textContent = cov.sols.length;
+  document.getElementById('fabCovPct').textContent = cov.pct + '%';
+  document.getElementById('fabCovFill').style.width = cov.pct + '%';
+}
+
+function renderCoverage(){
+  const view = document.getElementById('ucCoverage');
+  const t = I18N;
+  if(state.selected.size===0){
+    view.innerHTML = `
+      <div class="empty">
+        <h3>${t.selectFirst}</h3>
+        <p>${t.selectFirstHint}</p>
+      </div>`;
+    return;
+  }
+  const cov = computeCoverage();
+  view.innerHTML = `
+    <div class="zte-map">
+      <div class="zte-head">
+        <div class="zte-head-left">
+          <span class="zte-eyebrow">// ZTE Coverage Map<span class="label">Zscaler Zero Trust Exchange™</span></span>
+          <span class="zte-title">プラットフォーム充足率</span>
+        </div>
+        <div class="zte-stats">
+          <div><strong>${cov.overallActive}</strong> <span style="color:var(--ink-3); font-size:14px;">/ ${cov.overallTotal}</span></div>
+          <div><span class="pct">${cov.pct}%</span></div>
+          <div class="pct-small">Coverage</div>
+        </div>
+      </div>
+      <div class="zte-zones">
+        ${cov.zoneStats.map(z => {
+          const total = z.slotStates.length;
+          const zonePct = total ? Math.round((z.activeCount/total)*100) : 0;
+          return `
+          <div class="zte-zone ${z.activeCount===0?'warn':''}" style="--zone-color: ${z.color}">
+            <div class="zte-zone-head">
+              <span class="zte-zone-code">${escapeHTML(z.code)}</span>
+            </div>
+            <div class="zte-zone-content">
+              <div class="zte-zone-title">
+                <span class="zte-zone-name">${escapeHTML(z.name)}</span>
+                <span class="zte-zone-jp">${escapeHTML(z.jp)}</span>
+              </div>
+              <div class="zte-slots">
+                ${z.slotStates.map(s => `
+                  <div class="zte-slot ${s.on?'on':''}">
+                    <span class="zte-slot-name">${escapeHTML(s.label)}</span>
+                    <span class="zte-slot-count">${s.count}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="zte-zone-coverage">
+              <span class="zte-zone-pct">${zonePct}%</span>
+              <span class="zte-zone-frac">${z.activeCount} / ${total}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="zte-cross-section">
+        <div class="zte-cross-eyebrow">// Cross-Platform<span class="label">クロスプラットフォーム・サービス</span></div>
+        <div class="zte-cross-grid">
+          ${cov.crossStats.map(c => `
+            <div class="zte-cross-item ${c.on?'on':''}" style="--cross-color: ${c.color}">
+              <span class="zte-cross-name">${escapeHTML(c.jp)}</span>
+              <span class="zte-cross-count">${c.count}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="zte-legend">
+        <span class="zte-legend-item"><span class="zte-legend-swatch dim"></span>未点灯</span>
+        <span class="zte-legend-item"><span class="zte-legend-swatch on"></span>選択 UC でカバー</span>
+        <span class="zte-legend-item"><span class="zte-legend-swatch warn"></span>未対処領域 — 要検討</span>
+      </div>
+    </div>
+  `;
+}
+
+function computeZTAHits(){
+  const hits = {sub:new Set(),pep:new Set(),res:new Set(),ctl:new Set()};
+  state.selected.forEach(id => {
+    const m = UC_ZTA[id]; if(!m) return;
+    (m.sub||[]).forEach(s => hits.sub.add(s));
+    (m.pep||[]).forEach(s => hits.pep.add(s));
+    (m.res||[]).forEach(s => hits.res.add(s));
+    (m.ctl||[]).forEach(s => hits.ctl.add(s));
+  });
+  return hits;
+}
+
+/* ===== ZTA Icon Set (Lucide-inspired line icons) ===== */
+const ZTA_ICONS = {
+  // Subjects
+  employee:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a4.5 4.5 0 0 1 4.5-4.5h5a4.5 4.5 0 0 1 4.5 4.5V21"/></svg>',
+  admin:      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></svg>',
+  contractor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 21v-1.5A4.5 4.5 0 0 1 7.5 15h3"/><path d="M16 11l2 2 4-4"/><path d="M14 21v-2a4 4 0 0 1 4-4"/></svg>',
+  nhi:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/></svg>',
+  pc:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 16v5"/></svg>',
+  mobile:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+  iot:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a8 8 0 0 1 14 0"/><path d="M2 9a12 12 0 0 1 20 0"/><circle cx="12" cy="18" r="1.5"/></svg>',
+  browser:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".7"/><circle cx="9" cy="6.5" r=".7"/></svg>',
+  pai:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 15l.5 1.5 1.5.5-1.5.5L19 19l-.5-1.5L17 17l1.5-.5.5-1.5z"/></svg>',
+  // PEP modes
+  lan:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="12" cy="12" r="2.4"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/></svg>',
+  wan:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 17a4.5 4.5 0 0 0 0-9c-.4 0-.8.05-1.2.15A6 6 0 0 0 5 11.5a4 4 0 0 0 1 7.5h11.5z"/><path d="M9 13l3-3 3 3M12 10v6"/></svg>',
+  internet:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 4 9 14 14 0 0 1-4 9 14 14 0 0 1-4-9 14 14 0 0 1 4-9z"/></svg>',
+  // Resources
+  server:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><circle cx="7" cy="7" r=".7"/><circle cx="7" cy="17" r=".7"/></svg>',
+  'workload-r': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>',
+  saas:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a4 4 0 0 0 0-8c-.3 0-.7.04-1 .12A5 5 0 0 0 6 11a3.5 3.5 0 0 0 1 7h10z"/></svg>',
+  ai:           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v.5a3 3 0 0 1 3 3 3 3 0 0 1-.5 1.7A3 3 0 0 1 19 14a3 3 0 0 1-3 3 3 3 0 0 1-1 2 3 3 0 0 1-3 1 3 3 0 0 1-3-1 3 3 0 0 1-1-2 3 3 0 0 1-3-3 3 3 0 0 1 1.5-2.6A3 3 0 0 1 6 9.5a3 3 0 0 1 3-3V6a3 3 0 0 1 3-3z"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  // Controls
+  edr:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  sse:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17a4 4 0 0 0 0-8c-.3 0-.7.04-1 .12A5 5 0 0 0 6 10a3.5 3.5 0 0 0 1 7h10z"/><path d="M9 12l2 2 4-4"/></svg>',
+  dspm:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 11v6c0 1.4 3.1 2.5 7 2.5"/><path d="M15 17l1.5 1.5 3-3"/></svg>',
+  itdr:        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><circle cx="12" cy="10" r="2.2"/><path d="M8 16c.5-1.5 2-2.5 4-2.5s3.5 1 4 2.5"/></svg>',
+  soc:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+  'ai-soc':    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.2"/><path d="M19 4l.5 1.5 1.5.5-1.5.5L19 8l-.5-1.5L17 6l1.5-.5L19 4z"/></svg>',
+  aispm:       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.5-8 9.5-4.6-1-8-5-8-9.5V6l8-3z"/><path d="M11 8l-2 4h3l-2 4"/></svg>',
+  deception:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c0-1 4-3 9-3s9 2 9 3v3s-2 4-9 4-9-4-9-4V9z"/><circle cx="9" cy="11" r=".9"/><circle cx="15" cy="11" r=".9"/><path d="M9 16v3M15 16v3"/></svg>'
+};
+const PDP_ICON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 17h14M9 7l-3 5 3 5M15 7l3 5-3 5"/></svg>';
+const PIP_ICON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>';
+const PEP_ICON  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18M19 3v18"/><circle cx="12" cy="12" r="3"/><path d="M5 12h4M15 12h4"/></svg>';
+
+function renderZTAView(){
+  const view = document.getElementById('ucZTA');
+  const t = I18N;
+  if(state.selected.size===0){
+    view.innerHTML = `
+      <div class="empty">
+        <h3>${t.selectFirstZTA}</h3>
+        <p>${t.selectFirstZTAHint}</p>
+      </div>`;
+    return;
+  }
+  const hits = computeZTAHits();
+  const totalComps = ZTA.subject.length + ZTA.pep.length + ZTA.resource.length + ZTA.control.length;
+  const activeComps = hits.sub.size + hits.pep.size + hits.res.size + hits.ctl.size;
+  const pct = totalComps ? Math.round((activeComps/totalComps)*100) : 0;
+
+  const cell = (item, type, on) => {
+    const iconSvg = ZTA_ICONS[item.id] || '';
+    return `
+      <div class="zta-cell ${on?'on':''}" data-type="${type}" title="${escapeHTML(item.label)}">
+        ${iconSvg ? `<span class="zta-cell-icon" aria-hidden="true">${iconSvg}</span>` : ''}
+        <span class="zta-cell-label">${escapeHTML(item.label)}</span>
+      </div>`;
+  };
+
+  const pepMode = (p, on) => {
+    const iconSvg = ZTA_ICONS[p.id] || '';
+    return `
+      <div class="zta-pep-mode ${on?'on':''}" data-type="pep" title="${escapeHTML(p.label)}">
+        ${iconSvg ? `<span class="zta-pep-mode-icon" aria-hidden="true">${iconSvg}</span>` : ''}
+        <span class="zta-pep-mode-name">${escapeHTML(p.label)}</span>
+        <span class="zta-pep-mode-status" aria-hidden="true"></span>
+      </div>`;
+  };
+
+  view.innerHTML = `
+    <div class="zta-map">
+      <div class="zta-head">
+        <div class="zte-head-left">
+          <span class="zte-eyebrow">// ZTA Architecture Map<span class="label">NIST SP 800-207</span></span>
+          <span class="zte-title">Zero Trust Architecture</span>
+        </div>
+        <div class="zte-stats">
+          <div><strong>${activeComps}</strong> <span style="color:var(--ink-3); font-size:14px;">/ ${totalComps}</span></div>
+          <div><span class="pct">${pct}%</span></div>
+          <div class="pct-small">アーキテクチャ充足</div>
+        </div>
+      </div>
+
+      <div class="zta-plane zta-control">
+        <div class="zta-plane-label">CONTROL PLANE<span class="zta-plane-jp">コントロールプレーン</span></div>
+        <div class="zta-control-inner">
+          <div class="zta-pdp-pip">
+            <div class="zta-pdppip-box pdp">
+              <span class="zta-pdppip-icon" aria-hidden="true">${PDP_ICON}</span>
+              <span class="zta-pdppip-label">PDP</span>
+              <span class="zta-pdppip-jp">ポリシー決定</span>
+            </div>
+            <div class="zta-pdppip-arrow">⇄</div>
+            <div class="zta-pdppip-box pip">
+              <span class="zta-pdppip-icon" aria-hidden="true">${PIP_ICON}</span>
+              <span class="zta-pdppip-label">PIP</span>
+              <span class="zta-pdppip-jp">ポリシー情報</span>
+            </div>
+          </div>
+          <div class="zta-control-grid">
+            ${ZTA.control.map(c => cell(c, 'ctl', hits.ctl.has(c.id))).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="zta-flow-arrow">↕</div>
+
+      <div class="zta-plane zta-data">
+        <div class="zta-plane-label">DATA PLANE<span class="zta-plane-jp">データプレーン</span></div>
+        <div class="zta-plane-note">
+          <span class="zta-note-tag">INSIDE-OUT</span>
+          <span class="zta-note-jp">Subject も Resource も内側から PEP へ Outbound 接続 — 受信ポートを開かない設計</span>
+        </div>
+        <div class="zta-data-inner">
+          <div class="zta-col zta-col-subject">
+            <div class="zta-col-label">SUBJECT<span class="zta-col-sub">主体</span></div>
+            <div class="zta-col-grid">
+              ${ZTA.subject.map(s => cell(s, 'sub', hits.sub.has(s.id))).join('')}
+            </div>
+          </div>
+          <div class="zta-arrow zta-arrow-in" aria-label="outbound to PEP"><span>→</span></div>
+          <div class="zta-pep-pillar" role="group" aria-label="Policy Enforcement Point">
+            <div class="zta-pep-head">
+              <span class="zta-pep-icon-wrap" aria-hidden="true">${PEP_ICON}</span>
+              <span class="zta-pep-label">PEP</span>
+              <span class="zta-pep-jp">ポリシー施行ポイント</span>
+            </div>
+            <div class="zta-pep-modes">
+              ${ZTA.pep.map(p => pepMode(p, hits.pep.has(p.id))).join('')}
+            </div>
+            <div class="zta-pep-foot">Inbound Gateway · 全接続の集約点</div>
+          </div>
+          <div class="zta-arrow zta-arrow-in" aria-label="outbound to PEP from resource"><span>←</span></div>
+          <div class="zta-col zta-col-resource">
+            <div class="zta-col-label">RESOURCE<span class="zta-col-sub">リソース</span></div>
+            <div class="zta-col-grid">
+              ${ZTA.resource.map(r => cell(r, 'res', hits.res.has(r.id))).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zte-legend">
+        <span class="zte-legend-item"><span class="zte-legend-swatch dim"></span>未対応</span>
+        <span class="zte-legend-item"><span class="zte-legend-swatch on"></span>選択 UC でカバー</span>
+      </div>
+    </div>
+  `;
+}
+
+/* ===== Toast ===== */
+let toastTimer = null;
+function showToast(msg, kind){
+  const el = document.getElementById('toast'); if(!el) return;
+  el.textContent = msg;
+  el.classList.remove('show','toast-warn');
+  if(kind==='warn') el.classList.add('toast-warn');
+  // force reflow
+  void el.offsetWidth;
+  el.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 2400);
+}
+
+/* ===== Export ===== */
+function buildSelectedSummary(){
+  const ucs = [...state.selected].map(id => ALL_UCS.find(u=>u.id===id)).filter(Boolean);
+  const cov = computeCoverage();
+  return { ucs, cov };
+}
+
+function exportPrint(){
+  if(state.selected.size === 0){ showToast('ユースケースを選択してください','warn'); return; }
+  const {ucs, cov} = buildSelectedSummary();
+  const dateStr = new Date().toISOString().slice(0,10);
+  const body = document.getElementById('printSummaryBody');
+  if(!body) return;
+  body.innerHTML = `
+    <header class="ps-head">
+      <div class="ps-head-l">
+        <div class="ps-brand">// Compass · Use Case Summary</div>
+        <h1 class="ps-title">選択ユースケース・サマリ</h1>
+      </div>
+      <div class="ps-head-r">
+        <div class="ps-meta">${dateStr}</div>
+        <div class="ps-stats">
+          <div><span class="ps-stat-num">${ucs.length}</span><span class="ps-stat-label">UC</span></div>
+          <div><span class="ps-stat-num">${cov.sols.length}</span><span class="ps-stat-label">機能</span></div>
+          <div><span class="ps-stat-num">${cov.pct}%</span><span class="ps-stat-label">充足</span></div>
+        </div>
+      </div>
+    </header>
+    <div class="ps-body">
+      ${ucs.map((u,i)=>{
+        const verts = getUcVerticals(u.id).map(v=>VERTICALS[v]?.n).filter(Boolean).join(' / ');
+        const regs = getUcRegs(u.id).map(r=>REGS[r]?.n).filter(Boolean).join(' / ');
+        const pillars = (ZTMM_MAP[u.id]||[]).join(' · ');
+        return `
+        <article class="ps-uc">
+          <div class="ps-uc-head">
+            <span class="ps-uc-num">${String(i+1).padStart(2,'0')}</span>
+            <span class="ps-uc-cat" style="background:${u.cnColor}">${u.cnIc}</span>
+            <h2 class="ps-uc-title">${escapeHTML(u.t)}</h2>
+            <span class="ps-uc-id">${u.id.toUpperCase()}</span>
+          </div>
+          <div class="ps-uc-voice">「${escapeHTML(u.v||'')}」</div>
+          <div class="ps-uc-grid">
+            <div><span class="ps-k">業種</span><span class="ps-v">${escapeHTML(verts||'—')}</span></div>
+            ${regs ? `<div><span class="ps-k">コンプライアンス</span><span class="ps-v">${escapeHTML(regs)}</span></div>` : ''}
+            <div><span class="ps-k">ZT ピラー</span><span class="ps-v">${escapeHTML(pillars||'—')}</span></div>
+          </div>
+          <div class="ps-uc-caps">
+            <div class="ps-k">関連ケーパビリティ（${(u.s||[]).length}）</div>
+            <div class="ps-caps">${(u.s||[]).map(s=>`<span class="ps-cap">${escapeHTML(s)}</span>`).join('')}</div>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>
+    <footer class="ps-foot">
+      Compass v0.12 · Ztelier Edition · 本ツールは情報提供を目的とし、特定のソリューション選定を保証するものではありません。
+    </footer>
+  `;
+  document.body.classList.add('printing');
+  const cleanup = () => {
+    document.body.classList.remove('printing');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(()=> { window.print(); }, 50);
+}
+
+function exportMarkdown(){
+  if(state.selected.size === 0){ showToast('ユースケースを選択してください','warn'); return; }
+  const {ucs, cov} = buildSelectedSummary();
+  const dateStr = new Date().toISOString().slice(0,10);
+  let md = `# Compass — 選択ユースケース・サマリ\n\n`;
+  md += `_Generated: ${dateStr}_\n\n`;
+  md += `**選択 UC**: ${ucs.length} / **関連機能**: ${cov.sols.length} / **プラットフォーム充足率**: ${cov.pct}%\n\n`;
+  md += `---\n\n`;
+  ucs.forEach((u,i)=>{
+    const verts = getUcVerticals(u.id).map(v=>VERTICALS[v]?.n).filter(Boolean).join(' / ');
+    const regs = getUcRegs(u.id).map(r=>`${REGS[r]?.n} (${REGS[r]?.region})`).filter(Boolean).join(' / ');
+    const pillars = (ZTMM_MAP[u.id]||[]).map(p=>{
+      const pp = ZT_PILLARS.find(z=>z.id===p); return pp?pp.short:p;
+    }).join(', ');
+    md += `## ${i+1}. ${u.t}  \`${u.id.toUpperCase()}\`\n\n`;
+    md += `- **カテゴリ**: ${u.cnName}\n`;
+    md += `- **お客様の声**: 「${u.v||''}」\n`;
+    md += `- **業種**: ${verts||'—'}\n`;
+    if(regs) md += `- **コンプライアンス**: ${regs}\n`;
+    md += `- **ZT ピラー**: ${pillars||'—'}\n`;
+    md += `- **関連ケーパビリティ** (${(u.s||[]).length}):\n`;
+    (u.s||[]).forEach(s => md += `  - ${s}\n`);
+    md += `\n`;
+  });
+  md += `\n---\n_Compass v0.12 · Ztelier Edition · 情報提供目的のツールです_\n`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(md).then(
+      ()=> showToast('Markdown をクリップボードにコピーしました'),
+      ()=> { fallbackCopyToClipboard(md); showToast('Markdown をコピーしました'); }
+    );
+  } else {
+    fallbackCopyToClipboard(md);
+    showToast('Markdown をコピーしました');
+  }
+}
+
+function fallbackCopyToClipboard(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+function exportCSV(){
+  if(state.selected.size === 0){ showToast('ユースケースを選択してください','warn'); return; }
+  const {ucs} = buildSelectedSummary();
+  const headers = ['ID','カテゴリ','タイトル','お客様の声','業種','コンプライアンス','ZTピラー','関連ケーパビリティ','エコシステム連携'];
+  const csvEsc = (s) => `"${String(s).replace(/"/g,'""')}"`;
+  const rows = ucs.map(u => [
+    u.id.toUpperCase(),
+    u.cnName,
+    u.t,
+    u.v || '',
+    getUcVerticals(u.id).map(v => VERTICALS[v]?.n).filter(Boolean).join('; '),
+    getUcRegs(u.id).map(r => REGS[r]?.n).filter(Boolean).join('; '),
+    (ZTMM_MAP[u.id]||[]).map(p=>{const pp=ZT_PILLARS.find(z=>z.id===p);return pp?pp.short:p;}).join('; '),
+    (u.s||[]).join('; '),
+    (u.eco||[]).map(e => ECO[e]?.n).filter(Boolean).join('; ')
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(csvEsc).join(',')).join('\r\n');
+  const bom = '﻿';
+  const blob = new Blob([bom + csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `compass-selection-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
+  showToast('CSV をダウンロードしました');
+}
+
+function toggleExportMenu(open){
+  const menu = document.getElementById('fabExportMenu');
+  const btn  = document.getElementById('fabExportBtn');
+  if(!menu||!btn) return;
+  const willOpen = (open === undefined) ? menu.hidden : open;
+  menu.hidden = !willOpen;
+  btn.setAttribute('aria-expanded', String(willOpen));
+}
+
+/* ===== Theme Toggle ===== */
+function applyTheme(theme){
+  state.theme = theme;
+  document.body.setAttribute('data-theme', theme);
+  try { localStorage.setItem('compass-theme', theme); } catch(e){}
+  // Update theme icon
+  const icon = document.getElementById('theme-icon');
+  if(icon){
+    if(theme === 'indigo'){
+      icon.innerHTML = '<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>';
+    } else {
+      icon.innerHTML = '<path d="M10 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 11a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm7-4a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm11.66-5.66a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zM5.46 14.54a1 1 0 010 1.41l-.71.71a1 1 0 11-1.41-1.41l.71-.71a1 1 0 011.41 0zm10.2 0a1 1 0 011.41 0l.71.71a1 1 0 11-1.41 1.41l-.71-.71a1 1 0 010-1.41zM5.46 5.46a1 1 0 010-1.41l-.71-.71a1 1 0 011.41-1.41l.71.71a1 1 0 01-1.41 2.82zM10 6a4 4 0 100 8 4 4 0 000-8z"/>';
+    }
+  }
+}
+function initTheme(){
+  let saved = 'paper';
+  try { saved = localStorage.getItem('compass-theme') || 'paper'; } catch(e){}
+  applyTheme(saved);
+}
+
+/* ===== Reveal observer ===== */
+function initReveal(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+/* ===== Event wiring ===== */
+$('#drawerClose').addEventListener('click',closeDrawer);
+$('#drawerBackdrop').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('#searchInput').addEventListener('input',e=>{state.query=e.target.value;renderUC()});
+$('#filterToggle').addEventListener('click', toggleFilterDetail);
+
+$$('.nav-chapter').forEach(b=>b.addEventListener('click',()=>{
+  $$('.nav-chapter').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+  b.classList.add('on');b.setAttribute('aria-pressed','true');
+  state.view = b.dataset.view; renderUC();
+}));
+
+document.getElementById('theme-toggle').addEventListener('click', ()=>{
+  applyTheme(state.theme === 'paper' ? 'indigo' : 'paper');
+});
+
+document.getElementById('fabClear').addEventListener('click', clearSelection);
+
+document.getElementById('fabExportBtn').addEventListener('click', e=>{
+  e.stopPropagation();
+  toggleExportMenu();
+});
+document.querySelectorAll('#fabExportMenu button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    toggleExportMenu(false);
+    const k = b.dataset.export;
+    if(k==='print') exportPrint();
+    else if(k==='markdown') exportMarkdown();
+    else if(k==='csv') exportCSV();
+  });
+});
+document.addEventListener('click', e=>{
+  const wrap = document.querySelector('.fab-export-wrap');
+  if(wrap && !wrap.contains(e.target)) toggleExportMenu(false);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') toggleExportMenu(false);
+});
+document.getElementById('fabViewCov').addEventListener('click', () => {
+  $$('.nav-chapter').forEach(b => {
+    b.classList.remove('on'); b.setAttribute('aria-pressed','false');
+    if(b.dataset.view==='coverage'){b.classList.add('on');b.setAttribute('aria-pressed','true');}
+  });
+  state.view = 'coverage';
+  renderUC();
+  document.getElementById('ucCoverage').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ===== Init ===== */
+$('#ucTotal').textContent = ALL_UCS.length;
+$('#catTotal').textContent = C.length;
+$('#ecoTotal').textContent = Object.keys(ECO).length;
+initTheme();
+applyLang();
+renderChips();
+renderUC();
+initReveal();
+</script>
+</body>
+</html>
